@@ -204,12 +204,26 @@ def fetch_libraries(start, stop):
     events = []
     for ort, (cal, kat, place) in LIBRARIES.items():
         print(f"Bibliothek {place} ({ort})")
+        try:
+            events += _fetch_library(cal, kat, ort, place, start, stop)
+        except requests.RequestException as e:  # eine gesperrte Bibliothek soll die anderen nicht mitreißen
+            print(f"  Bibliothek {place} fehlgeschlagen: {e}")
+    return events
+
+
+def _fetch_library(cal, kat, ort, place, start, stop):
+    events = []
+    if True:  # eingerückt wie früher in der Schleife
         seen = set()
         for ls in range(0, 300, 10):
             url = (f"https://www.berlin.de/land/kalender/index.php?suchmaske&c={cal}"
                    f"&date_start={start:%d.%m.%Y}&date_stop={stop:%d.%m.%Y}"
                    f"&kategorie%5B{kat}%5D=3&v_ort={ort}&ls={ls}")
-            html = get(url)
+            try:
+                html = get(url)
+            except requests.RequestException as e:  # bisher Gefundenes behalten
+                print(f"  Abbruch bei Seite {ls // 10 + 1}: {e}")
+                break
             if not html:
                 break
             soup = BeautifulSoup(html, "html.parser")

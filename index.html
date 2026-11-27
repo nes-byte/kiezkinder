@@ -342,6 +342,28 @@ footer{gap:12px;padding-top:24px}
   .dayhead{padding-top:26px}
   .topbar{gap:10px 12px}
 }
+
+/* ---------- Desktop: map fixed on the right of the list ---------- */
+.maphint{font-size:12.5px;color:var(--muted);margin:8px 4px 2px}
+.mapkinds{margin:10px 4px 0}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.pin .ring{fill:none;stroke:var(--ink);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 1s ease-out 3}
+.pin.hot .dot{stroke:var(--ink);stroke-width:2}
+.pin .dot{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.pin.hot .dot,.pin.sel .dot{transform:scale(1.25)}
+@media (min-width:1100px){
+  .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);column-gap:56px;row-gap:64px;align-items:start}
+  .wrap > *{grid-column:1}
+  .wrap > .mapside{grid-column:2;grid-row:1 / span 12;position:sticky;top:calc(var(--topbar-h,76px) + 24px)}
+  #view-map{display:block!important}
+  .mapcard svg{max-height:calc(100vh - var(--topbar-h,76px) - 170px)}
+  .mapside .legend{display:none}
+  .viewsw{display:none!important}
+  #all-section .kinds{display:none}
+  body.mapmode #hl-section, body.mapmode #open-section, body.mapmode #play-section{display:flex!important}
+  body.mapmode #all-title{display:block}
+}
+@media (max-width:1099px){ .mapkinds{display:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -422,14 +444,19 @@ footer{gap:12px;padding-top:24px}
       <p class="kinds" aria-hidden="true"><span><i style="background:var(--himmel)"></i><span data-t="Bibliothek">Bibliothek</span></span><span><i style="background:var(--pfirsich)"></i><span data-t="Familienzentrum">Familienzentrum</span></span><span><i style="background:var(--salbei)"></i><span data-t="Café & Spielort">Café &amp; Spielort</span></span><span><i style="background:var(--rosa)"></i><span data-t="Kurse & Museen">Kurse &amp; Museen</span></span><span><i style="background:var(--vanille)"></i><span data-t="Weitere Orte">Weitere Orte</span></span></p>
       <div id="filternote" hidden class="filternote"><span id="filternote-text"></span><button type="button" id="clearplace" data-t="Alle Orte zeigen">Alle Orte zeigen</button></div>
       <div id="view-list" style="display:flex;flex-direction:column;gap:18px"></div>
-      <div id="view-map" hidden>
-        <div class="mapcard">
-          <svg id="map" viewBox="0 0 432 552" role="img" aria-label="Kiezkarte mit den Orten" data-ta="Kiezkarte mit den Orten"></svg>
-          <div class="legend" id="legend"></div>
-        </div>
-      </div>
     </section>
   </div>
+
+  <aside class="mapside" id="mapside" aria-label="Karte" data-ta="Karte">
+    <div id="view-map" hidden>
+      <div class="mapcard">
+        <svg id="map" viewBox="0 0 432 552" role="img" aria-label="Kiezkarte mit den Orten" data-ta="Kiezkarte mit den Orten"></svg>
+        <p class="kinds mapkinds" aria-hidden="true"><span><i style="background:var(--himmel)"></i><span data-t="Bibliothek">Bibliothek</span></span><span><i style="background:var(--pfirsich)"></i><span data-t="Familienzentrum">Familienzentrum</span></span><span><i style="background:var(--salbei)"></i><span data-t="Café & Spielort">Café &amp; Spielort</span></span><span><i style="background:var(--rosa)"></i><span data-t="Kurse & Museen">Kurse &amp; Museen</span></span><span><i style="background:var(--vanille)"></i><span data-t="Weitere Orte">Weitere Orte</span></span></p>
+        <p class="maphint" data-t="Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.">Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.</p>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </aside>
 
   <a id="suggest" class="suggest" hidden target="_blank" rel="noopener">
     <span><b data-t="Etwas entdeckt, das hier fehlt?">Etwas entdeckt, das hier fehlt?</b><br data-t="Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.">Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.</span>
@@ -511,7 +538,7 @@ footer{gap:12px;padding-top:24px}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -645,6 +672,21 @@ footer{gap:12px;padding-top:24px}
   }
   function dayLabel(ds){ const d = parse(ds); return { name: DAYS[d.getUTCDay()], date: LANG==='en' ? MON[d.getUTCMonth()]+' '+d.getUTCDate() : d.getUTCDate()+'. '+MON[d.getUTCMonth()] }; }
   const placeName = id => (P[id] && P[id].name) || id;
+
+  // Desktop shows list and map side by side; on phones the switch in the nav bar decides
+  const isWide = () => matchMedia('(min-width:1100px)').matches;
+  // Make a place's pin on the map pulse (used when a place is tapped in the list)
+  function pulse(id){
+    const g = document.querySelector('#map .pin[data-id="'+CSS.escape(id)+'"]'); if (!g) return;
+    const dot = g.querySelector('.dot'), b = dot.getBBox();
+    const ring = s('circle',{class:'ring',cx:b.x+b.width/2,cy:b.y+b.height/2,r:Math.max(b.width,b.height)/2});
+    g.insertBefore(ring, g.firstChild); g.classList.add('hot');
+    setTimeout(()=>{ ring.remove(); g.classList.remove('hot'); }, 3100);
+    g.parentNode.appendChild(g);  // bring to front
+  }
+  function hot(id, on){ const g = document.querySelector('#map .pin[data-id="'+CSS.escape(id)+'"]'); if (g) g.classList.toggle('hot', on); }
+  // Tap on a place in the list: on desktop its pin pulses; on phones the list filters to that place
+  const showPlace = id => isWide() ? pulse(id) : pickPlace(id);
   function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10-(innerWidth>=760?document.getElementById('topbar').offsetHeight:0),behavior:'smooth'}); }
 
   function renderHighlights(){
@@ -706,7 +748,7 @@ footer{gap:12px;padding-top:24px}
           return el('div',{class:'hd'+(ws.length?' has':'')+(w===todayWd?' now':'')}, el('b',null,WD[w]), ws.length? windowsText(ws, true) : T('zu')); }));
       // Compact by default: name, type and status; tap to see hours and details
       const todayTxt = progOnly ? '' : (isClosedDay(id, today) ? T('heute zu') : (openOn(id, today) ? T('heute ')+windowsText(openOn(id, today)) : T('heute zu')));
-      box.append(el('details',{class:'op'},
+      box.append(el('details',{class:'op',onmouseenter:()=>hot(id,true),onmouseleave:()=>hot(id,false),ontoggle:ev=>{ if (ev.target.open && isWide()) pulse(id); }},
         el('summary',{class:'op-top'},
           el('div',{class:'op-head'}, el('h3',null,kdot(id),p.name),
             el('div',{class:'op-meta'}, status, el('span',{class:'addr'},TD(p.type||'')+(p.type && todayTxt ? ' · ' : '')+todayTxt)))),
@@ -739,16 +781,16 @@ footer{gap:12px;padding-top:24px}
         el('div',{class:'dayhead'}, el('span',{class:'dname'},d.name), el('span',{class:'ddate'},d.date), ds===today? el('span',{class:'today'},T('heute')):null));
       const op = openToday(ds);
       if (op.length) day.append(el('div',{class:'openline'}, el('span',{class:'lab'},T('Einfach hingehen:')),
-        op.slice(0,3).map((id,i) => el('span',null, el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))+(i<Math.min(op.length,3)-1?' ·':''))),
+        op.slice(0,3).map((id,i) => el('span',null, el('button',{type:'button',class:'linkbtn',onclick:()=>showPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))+(i<Math.min(op.length,3)-1?' ·':''))),
         op.length>3 ? el('button',{type:'button',class:'linkbtn more',onclick:(ev)=>{ const line=ev.target.parentNode; ev.target.remove();
-          op.slice(3).forEach(id=> line.append(el('span',null,'· ', el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))))); }}, '+ '+(op.length-3)+T(' weitere')) : null));
+          op.slice(3).forEach(id=> line.append(el('span',null,'· ', el('button',{type:'button',class:'linkbtn',onclick:()=>showPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))))); }}, '+ '+(op.length-3)+T(' weitere')) : null));
       for (const e of (byDay[ds]||[])){
         const pl = P[e.place] || {};
-        day.append(el('article',{class:'ev'+(e.highlight?' star':'')},
+        day.append(el('article',{class:'ev'+(e.highlight?' star':''),onmouseenter:()=>hot(e.place,true),onmouseleave:()=>hot(e.place,false)},
           el('div',{class:'time'}, e.start || T('ganztags'), e.end? el('small',null,T('bis ')+e.end):null),
           el('div',{class:'body'},
             el('h3',null, el('a',{class:'evlink',href:e.url || pl.eventsUrl || pl.url || '#',target:'_blank',rel:'noopener'}, e.title, el('span',{class:'arr','aria-hidden':'true'},' ↗'))),
-            el('div',{class:'place'}, kdot(e.place), el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(e.place)}, placeName(e.place)),
+            el('div',{class:'place'}, kdot(e.place), el('button',{type:'button',class:'linkbtn',onclick:()=>showPlace(e.place)}, placeName(e.place)),
               e.venue && pl.name && !pl.name.toLowerCase().includes(e.venue.toLowerCase()) ? el('span',{class:'venue'},'· '+e.venue) : null),
             e.note? el('p',{class:'note'},e.note):null,
             el('div',{class:'tags'},
@@ -806,7 +848,7 @@ footer{gap:12px;padding-top:24px}
       .sort((a,b) => (counts[b]||0) - (counts[a]||0));
     ids.forEach((id,i)=>{
       const p = P[id], x=X(p.lng), y=Y(p.lat), r = id===state.place? 17:14, isOpen = pureOpen(id);
-      const g = s('g',{class:'pin',tabindex:0,role:'button','aria-label':p.name+', '+(counts[id]||0)+T(isOpen?' offene Tage':' Termine')});
+      const g = s('g',{class:'pin'+(id===state.place?' sel':''),'data-id':id,tabindex:0,role:'button','aria-label':p.name+', '+(counts[id]||0)+T(isOpen?' offene Tage':' Termine')});
       if (isOpen) g.append(s('rect',{class:'dot',x:x-r,y:y-r,width:2*r,height:2*r,rx:7,fill:kindColor(id)}));
       else g.append(s('circle',{class:'dot',cx:x,cy:y,r,fill:kindColor(id)}));
       g.append(s('text',{x,y:y+4,'text-anchor':'middle'}, String(counts[id]||0)));
@@ -841,8 +883,9 @@ footer{gap:12px;padding-top:24px}
     document.getElementById('tab-list').setAttribute('aria-selected', state.view==='list');
     document.getElementById('tab-map').setAttribute('aria-selected', state.view==='map');
     document.body.classList.toggle('mapmode', state.view==='map');
-    document.getElementById('view-list').hidden = state.view!=='list';
-    document.getElementById('view-map').hidden = state.view!=='map';
+    const wide = isWide();
+    document.getElementById('view-list').hidden = !wide && state.view!=='list';
+    document.getElementById('view-map').hidden = !wide && state.view!=='map';
     const fn = document.getElementById('filternote');
     fn.hidden = !state.place || state.view!=='list';
     if (state.place) document.getElementById('filternote-text').textContent = T('Nur: ')+placeName(state.place);
@@ -874,6 +917,7 @@ footer{gap:12px;padding-top:24px}
   document.getElementById('hl-next').addEventListener('click',()=>hlStep(1));
   document.getElementById('hl').addEventListener('scroll', ()=>requestAnimationFrame(hlHints), {passive:true});
   addEventListener('resize', hlHints);
+  matchMedia('(min-width:1100px)').addEventListener('change', ()=>{ if (Object.keys(P).length) render(); });
 
   document.getElementById('lang').addEventListener('click',()=>{ LANG = LANG==='en' ? 'de' : 'en'; try{ localStorage.setItem('playces-lang', LANG); }catch(e){} applyLang(); if (Object.keys(P).length) render(); });
   applyLang();

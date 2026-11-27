@@ -38,7 +38,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .logo:hover{transform:rotate(-2deg) scale(1.03)}
 .logo img{height:32px;width:auto;display:block}
 .filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:0}
-@media (min-width:1000px){.topbar{flex-wrap:nowrap}}
+@media (min-width:1240px){.topbar{flex-wrap:nowrap}}
 .fpill{position:relative}
 .fpill summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:6px 12px 6px 14px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .15s,box-shadow .15s,background-color .15s}
 .fpill summary::-webkit-details-marker{display:none}
@@ -295,11 +295,53 @@ h2{font-size:24px}
 .vbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vbtn:hover{color:var(--ink)}
 .vbtn[aria-selected="true"]{background:var(--ink);color:#fff}
-@media (min-width:1000px){.topbar{justify-content:space-between}}
+@media (min-width:1240px){.topbar{justify-content:space-between}}
 /* Map mode: the map takes the place of all lists */
 body.mapmode #hl-section, body.mapmode #open-section, body.mapmode #play-section, body.mapmode .kinds{display:none!important}
 body.mapmode #all-title{display:none}
 body.mapmode .mapcard svg{max-height:calc(100vh - 220px)}
+
+/* ---------- Spacing: more air between sections, rows and lines ---------- */
+body{line-height:1.55}
+.topbar{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:16px;gap:12px 16px}
+.filters{gap:8px}
+.seg{padding:3px}
+.seg button{white-space:nowrap;padding:6px 14px;font-size:14px}
+@media (min-width:1240px){.filters{flex-wrap:nowrap}.fpill summary,.chip.fchip,.langbtn{white-space:nowrap}}
+@media (min-width:1240px) and (max-width:1320px){.seg button{padding:7px 12px;font-size:14px}.fpill summary{padding:6px 10px 6px 12px}.vbtn{padding:6px 10px}}
+.wrap{gap:64px;padding-top:56px}
+.wrap > header{gap:14px;padding-top:0}
+.sub{margin-top:6px;line-height:1.6}
+#app{gap:64px!important}
+section{gap:20px!important}
+.sectionhead{margin-bottom:4px}
+.hl-row{gap:16px;padding-bottom:14px}
+.hl{gap:8px;padding:24px 24px 22px}
+.hldots{margin-top:6px}
+.op{padding:16px 2px}
+.op-head{gap:5px}
+.op > :not(summary){margin-top:14px}
+.op[open]{padding:18px 16px;margin:10px 0}
+.hours{gap:8px}
+.day{margin-top:8px}
+.dayhead{padding-top:34px;padding-bottom:10px;margin-bottom:6px}
+.ev{padding:22px 2px;gap:20px}
+.ev .body{gap:8px}
+.ev .note{line-height:1.55}
+.tags{row-gap:4px}
+.openline{margin:14px 0 8px;padding:12px 16px;line-height:1.8}
+.kinds{margin-top:-6px;gap:6px 20px}
+.filternote{padding:12px 16px}
+.mapcard{padding:12px}
+.suggest{padding:22px 24px;gap:18px}
+footer{gap:12px;padding-top:24px}
+@media (max-width:640px){
+  .wrap{gap:48px;padding-top:36px}
+  #app{gap:48px!important}
+  .ev{padding:18px 0;gap:14px;grid-template-columns:58px 1fr}
+  .dayhead{padding-top:26px}
+  .topbar{gap:10px 12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>

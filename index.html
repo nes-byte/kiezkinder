@@ -364,6 +364,8 @@ footer{gap:12px;padding-top:24px}
   body.mapmode #all-title{display:block}
 }
 @media (max-width:1099px){ .mapkinds{display:none} }
+.hltimes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hltime{background:rgba(255,255,255,.75);border-radius:8px;padding:3px 10px;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -692,17 +694,26 @@ footer{gap:12px;padding-top:24px}
   function renderHighlights(){
     const box = document.getElementById('hl'); box.replaceChildren();
     const list = EVENTS.filter(e => e.highlight && inWeek(e) && ageMatch(e) && catMatch(e) && freeMatch(e) && kiezMatch(e)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-    document.getElementById('hl-count').textContent = list.length ? list.length + T(list.length===1?' Tipp':' Tipps') : '';
-    if (!list.length){ box.append(el('div',{class:'empty'},T('Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.'))); return; }
+    // The same event on the same day at several times becomes one card with all start times
+    const groups = [];
     for (const e of list){
+      const g = groups.find(x => x.e.date===e.date && x.e.place===e.place && x.e.title===e.title);
+      if (g){ if (e.start && !g.times.includes(e.start)) g.times.push(e.start); } else groups.push({e, times: e.start ? [e.start] : []});
+    }
+    document.getElementById('hl-count').textContent = groups.length ? groups.length + T(groups.length===1?' Tipp':' Tipps') : '';
+    if (!groups.length){ box.append(el('div',{class:'empty'},T('Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.'))); return; }
+    // Different events get different colours, cycling through the styleguide so neighbours never match
+    const HL_COLORS = ['var(--pfirsich)','var(--himmel)','var(--salbei)','var(--rosa)','var(--vanille)'];
+    groups.forEach(({e, times}, i) => {
       const d = dayLabel(e.date);
-      box.append(el('a',{class:'hl',style:'background:'+kindColor(e.place),href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
-        el('span',{class:'when'}, d.name+', '+d.date+(e.start?' · '+e.start:'')),
+      box.append(el('a',{class:'hl',style:'background:'+HL_COLORS[i % HL_COLORS.length],href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
+        el('span',{class:'when'}, d.name+', '+d.date),
         el('h3',null,e.title),
         el('span',{class:'where'}, placeName(e.place)),
+        times.length ? el('div',{class:'hltimes'}, times.map(t => el('span',{class:'hltime'}, t))) : null,
         el('div',{class:'tags'}, el('span',{class:'tag plain'}, ageTxt(e)), e.cost==='kostenlos'? el('span',{class:'tag plain'},T('kostenlos')):null)
       ));
-    }
+    });
   }
 
   const openIds = () => Object.keys(P).filter(id => P[id].hours && Object.keys(P[id].hours).length);

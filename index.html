@@ -438,6 +438,26 @@ body{position:relative}
 .wrap{padding-top:112px}
 .wrap > header + #loading, #hl-section{margin-top:40px}
 @media (max-width:640px){ .wrap{padding-top:64px} .wrap > header + #loading, #hl-section{margin-top:16px} }
+
+/* Drawings, round 3: three strong ones next to the headline, the others in the side margins */
+.doodles{display:block!important}
+.bgdoodles img{opacity:.95}
+@media (min-width:900px){
+  .wrap > header{padding-right:min(40%,460px)!important;min-height:300px!important}
+  .doodles{right:0;top:-24px;width:min(40%,440px);height:340px}
+  .doodles img{animation:float 8s ease-in-out infinite}
+  .doodles .d-regen{width:190px;left:6%;top:4%}
+  .doodles .d-kringel{width:96px;left:62%;top:0}
+  .doodles .d-auto{width:150px;left:44%;top:52%}
+  .doodles .d-kringel{animation-delay:-3s} .doodles .d-auto{animation-delay:-5s;animation-duration:9s}
+}
+@media (max-width:899px){
+  .wrap > header{padding-right:0!important}
+  .wrap > header h1{padding-right:84px}
+  .doodles{right:0;top:-6px;width:80px;height:60px}
+  .doodles img{display:none}
+  .doodles .d-regen{display:block;width:78px;right:0;left:auto;top:0}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -489,13 +509,9 @@ body{position:relative}
 <div class="wrap">
   <header>
     <div class="doodles" aria-hidden="true">
-      <img class="d-sonne" src="img/sonne.svg" alt="">
       <img class="d-regen" src="img/regenbogen.svg" alt="">
-      <img class="d-blau" src="img/linie_blau.svg" alt="">
-      <img class="d-haus" src="img/haus.svg" alt="">
-      <img class="d-rosa" src="img/linie_rosa.svg" alt="">
-      <img class="d-auto" src="img/auto.svg" alt="">
       <img class="d-kringel" src="img/kringel.svg" alt="">
+      <img class="d-auto" src="img/auto.svg" alt="">
     </div>
     <h1 data-t="Wohin heute mit den Kleinen?">Wohin heute mit den Kleinen?</h1>
     <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
@@ -1038,32 +1054,27 @@ body{position:relative}
   document.addEventListener('keydown', ev => { if (ev.key==='Escape') closePills(); });
 
   // ---- Background doodles: same "random" spread on every visit (seeded), redone when the page height changes ----
-  const DOODLES = ['sonne','regenbogen','haus','kringel','auto','linie_blau','linie_rosa'];
+  const DOODLES = ['sonne','linie_blau','haus','linie_rosa'];
   let doodleH = 0;
   function placeDoodles(){
+    // Sun, house and the two lines sit in the white margins left and right of the content, far apart
     const layer = document.getElementById('bgdoodles');
     const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
     if (Math.abs(H - doodleH) < 200 && layer.childElementCount) return;
     doodleH = H; layer.style.height = H+'px'; layer.replaceChildren();
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const small = W < 900, step = small ? 460 : 340;
+    const wrap = document.querySelector('.wrap').getBoundingClientRect();
+    const margin = Math.max(0, wrap.left + 8);           // free space between window edge and content
+    if (W < 1100 || margin < 40) return;                  // no real white space on small screens
+    const hero = document.querySelector('.wrap > header').getBoundingClientRect().bottom + scrollY;
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let i = 0;
-    for (let y = 90; y < H - 120; y += step * (0.8 + rnd() * 0.5)){
-      const img = document.createElement('img');
-      img.src = 'img/' + DOODLES[i % DOODLES.length] + '.svg'; img.alt = '';
-      const w = (small ? 46 : 70) + rnd() * (small ? 24 : 60);
-      // alternate sides, keep a little distance from the edges
-      let side = i % 2 === 0, x = side ? 2 + rnd() * 18 : 78 + rnd() * 18;
-      // desktop: once the map column starts, keep doodles in the list column (the map would cover them)
-      const mapTop = !small && document.getElementById('mapside') ? document.getElementById('mapside').getBoundingClientRect().top + scrollY : Infinity;
-      if (!small && y > mapTop - 60) x = side ? 4 + rnd() * 10 : 30 + rnd() * 14;
-      if (y < (small ? 600 : 420)) x = small ? 82 + rnd() * 10 : 62 + rnd() * 30;   // keep the big headline and intro free
-      // do not sit right behind a day heading or a section title (measured on the text itself, not the full-width box)
-      const textBox = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
-      const hit = [...document.querySelectorAll('.dayhead, .wrap > header h1, .wrap > header .sub, .sectionhead h2, .hl')].some(n => { const r = textBox(n), t = r.top + scrollY;
-        return y + w > t - 16 && y < t + r.height + 16 && (x/100*W) + w/2 > r.left - 8 && (x/100*W) - w/2 < r.right + 8; });
-      if (hit) { i++; continue; }
-      img.style.cssText = `width:${w}px;left:calc(${x}% - ${w/2}px);top:${y}px;transform:rotate(${(rnd()*30-15).toFixed(1)}deg)`;
+    for (let y = hero + 260; y < H - 200; y += 620 + rnd() * 220){
+      const img = document.createElement('img'), name = DOODLES[i % DOODLES.length];
+      img.src = 'img/' + name + '.svg'; img.alt = '';
+      const w = Math.min((name.startsWith('linie') ? 96 : 84) * (0.85 + rnd() * 0.3), margin + 24);
+      // centred in the margin, never closer than 14px to the content; may run a little off the window edge
+      const left = i % 2 === 0 ? Math.min(margin/2 - w/2, margin - 14 - w) : Math.max(W - margin/2 - w/2, W - margin + 14);
+      img.style.cssText = `width:${w}px;left:${left}px;top:${y}px;transform:rotate(${(rnd()*24-12).toFixed(1)}deg)`;
       layer.append(img); i++;
     }
   }

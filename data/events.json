@@ -228,21 +228,6 @@
   },
   {
    "date": "2026-12-01",
-   "start": "09:00",
-   "end": "10:00",
-   "title": "Pilates mit Baby",
-   "place": "fzw",
-   "ageMin": 0,
-   "ageMax": 24,
-   "ageLabel": "bis 24 Monate",
-   "signup": "Anmeldung nötig",
-   "cost": "",
-   "highlight": false,
-   "url": "https://www.familienzentrum-weissensee.de/class/pilates-mit-baby/?wcs_timestamp=1796115635",
-   "source": "auto"
-  },
-  {
-   "date": "2026-12-01",
    "start": "10:00",
    "end": "12:00",
    "title": "Baby-Treff",
@@ -789,21 +774,6 @@
   },
   {
    "date": "2026-12-08",
-   "start": "09:00",
-   "end": "10:00",
-   "title": "Pilates mit Baby",
-   "place": "fzw",
-   "ageMin": 0,
-   "ageMax": 24,
-   "ageLabel": "bis 24 Monate",
-   "signup": "Anmeldung nötig",
-   "cost": "",
-   "highlight": false,
-   "url": "https://www.familienzentrum-weissensee.de/class/pilates-mit-baby/?wcs_timestamp=1796720435",
-   "source": "auto"
-  },
-  {
-   "date": "2026-12-08",
    "start": "10:00",
    "end": "12:00",
    "title": "Baby-Treff",
@@ -1283,21 +1253,6 @@
    "cost": "",
    "highlight": false,
    "url": "https://www.kreativhaus-berlin.de/veranstaltungen/sprachspiele/2026-12-14/",
-   "source": "auto"
-  },
-  {
-   "date": "2026-12-15",
-   "start": "09:00",
-   "end": "10:00",
-   "title": "Pilates mit Baby",
-   "place": "fzw",
-   "ageMin": 0,
-   "ageMax": 24,
-   "ageLabel": "bis 24 Monate",
-   "signup": "Anmeldung nötig",
-   "cost": "",
-   "highlight": false,
-   "url": "https://www.familienzentrum-weissensee.de/class/pilates-mit-baby/?wcs_timestamp=1797325235",
    "source": "auto"
   },
   {

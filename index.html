@@ -162,6 +162,9 @@ details.op[open] .op-top::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 .hd.now{outline:2.5px solid var(--accent);outline-offset:-2.5px}
 .openline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;background:var(--surface);border:1.5px dashed var(--muted);border-radius:var(--r);padding:10px 14px}
 .openline .lab{font-weight:700}
+#play-section .op{box-shadow:4px 4px 0 var(--peach)}
+.ticket{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;transition:transform .15s}
+.ticket:hover{transform:translateY(-1px) rotate(-2deg)}
 
 .mapcard{background:var(--surface);border:2px solid var(--ink);border-radius:24px;padding:12px;box-shadow:4px 4px 0 var(--ink)}
 .mapcard svg{width:100%;height:auto;display:block;border-radius:16px;max-height:70vh}
@@ -248,6 +251,11 @@ footer strong{color:var(--ink)}
     <section aria-labelledby="open-title" style="display:flex;flex-direction:column;gap:12px" id="open-section">
       <div class="sectionhead"><h2 id="open-title">Einfach hingehen</h2><span class="count">ohne Termin, zu den Öffnungszeiten</span></div>
       <div id="openplaces" class="openlist"></div>
+    </section>
+
+    <section aria-labelledby="play-title" style="display:flex;flex-direction:column;gap:12px" id="play-section" hidden>
+      <div class="sectionhead"><h2 id="play-title">Drinnen spielen</h2><span class="count">Kindercafés und Museen, meist mit Eintritt</span></div>
+      <div id="playplaces" class="openlist"></div>
     </section>
 
     <section aria-labelledby="all-title" style="display:flex;flex-direction:column;gap:14px">
@@ -437,11 +445,15 @@ footer strong{color:var(--ink)}
   }
   function weekDates(){ const [a,b] = weeks[state.week]; const out=[]; for(let d=parse(a); fmt(d)<=b; d=addDays(d,1)) out.push(fmt(d)); return out; }
 
-  function renderOpen(){
-    const box = document.getElementById('openplaces'); box.replaceChildren();
-    const ids = openCatOk() ? openIds().filter(id => ageMatch(P[id]) && kiezMatchPlace(id)) : [];
-    document.getElementById('open-section').hidden = !openIds().length || !openCatOk();
-    if (!ids.length){ box.append(el('div',{class:'empty'},'Für diese Auswahl ist noch kein offener Ort eingetragen.')); return; }
+  // Two lists of places with opening hours: free drop-in places ("Einfach hingehen") and paid play places ("Drinnen spielen")
+  const isPlay = id => (P[id]||{}).group === 'spielen';
+  function renderOpen(){ renderPlaces('openplaces','open-section', id => !isPlay(id)); renderPlaces('playplaces','play-section', isPlay); }
+  function renderPlaces(boxId, secId, pick){
+    const box = document.getElementById(boxId); box.replaceChildren();
+    const all = openIds().filter(pick);
+    const ids = openCatOk() ? all.filter(id => ageMatch(P[id]) && kiezMatchPlace(id)) : [];
+    document.getElementById(secId).hidden = !all.length || !openCatOk();
+    if (!ids.length){ box.append(el('div',{class:'empty'},'Für diese Auswahl ist noch kein Ort eingetragen.')); return; }
     const todayWd = td.getUTCDay();
     const openNow = id => !!currentWindow(id);
     ids.sort((a,b) => (openNow(b) - openNow(a)) || (P[a].type||'').localeCompare(P[b].type||'') || P[a].name.localeCompare(P[b].name));
@@ -465,8 +477,9 @@ footer strong{color:var(--ink)}
         p.note? el('p',{style:'margin:0;color:var(--muted);font-size:14.5px'},p.note):null,
         grid,
         p.hoursNote? el('p',{style:'margin:0;color:var(--muted);font-size:13px'},p.hoursNote):null,
-        el('div',{class:'tags'}, p.type? el('span',{class:'tag plain'},p.type):null, p.ageLabel? el('span',{class:'tag age-all'},p.ageLabel):null, el('span',{class:'tag plain'},'ohne Anmeldung'), el('span',{class:'tag plain'}, p.cost || 'kostenlos')),
-        el('a',{href:p.url,target:'_blank',rel:'noopener',style:'font-size:13px'},'Zur Seite der Einrichtung ↗')));
+        el('div',{class:'tags'}, p.type? el('span',{class:'tag plain'},p.type):null, p.ageLabel? el('span',{class:'tag age-all'},p.ageLabel):null, el('span',{class:'tag plain'}, p.signup || 'ohne Anmeldung'), el('span',{class:'tag plain'}, p.cost || 'kostenlos')),
+        el('div',{class:'tags'}, p.ticketUrl ? el('a',{href:p.ticketUrl,target:'_blank',rel:'noopener',class:'ticket'},'Tickets ↗') : null,
+          el('a',{href:p.url,target:'_blank',rel:'noopener',style:'font-size:13px;align-self:center'},'Zur Seite der Einrichtung ↗'))));
     }
   }
 
@@ -474,7 +487,7 @@ footer strong{color:var(--ink)}
     const box = document.getElementById('view-list'); box.replaceChildren();
     const byDay = {};
     for (const e of visible()) (byDay[e.date] ||= []).push(e);
-    const openToday = ds => openCatOk() ? openIds().filter(id => (!state.place || state.place===id) && ageMatch(P[id]) && kiezMatchPlace(id) && openOn(id, ds)) : [];
+    const openToday = ds => openCatOk() ? openIds().filter(id => !isPlay(id) && (!state.place || state.place===id) && ageMatch(P[id]) && kiezMatchPlace(id) && openOn(id, ds)) : [];
     const days = weekDates().filter(ds => byDay[ds] || openToday(ds).length);
     if (META.until && weeks[state.week][1] > META.until){
       const u = parse(META.until);
@@ -649,7 +662,7 @@ footer strong{color:var(--ink)}
     // also drop an imported event at the same place, day and start time as a weekly plan entry (titles often differ slightly)
     const slot = e => e.place+'|'+e.date+'|'+(e.start||'');
     const taken = new Set(mine.map(key)), slots = new Set(mine.filter(e => e.fromPlan).map(slot));
-    EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e)) && !slots.has(slot(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date));
+    EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e)) && !slots.has(slot(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date) && !((e.ageMin||0) >= 72) && !/pilates|rückbildung|beckenboden/i.test(e.title||''));
     if (auto.updated){ const u = parse(auto.updated); document.getElementById('stand').textContent = 'Aktualisiert am '+u.getUTCDate()+'. '+MON[u.getUTCMonth()].replace(/\.$/,'')+'.'; }
     const names = Object.values(manual.places || {}).map(p=>p.name);
     const extra = Object.keys(auto.places || {}).length;

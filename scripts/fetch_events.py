@@ -269,7 +269,7 @@ def _fetch_library(cal, kat, ort, place, start, stop):
 
 # ---------- KREATIVHAUS (The Events Calendar) ----------
 
-KH_SKIP = re.compile(r"Kleiderkammer|Beratung|Deutschkurs für Eltern|Rechtsberatung|Gymnastik", re.I)
+KH_SKIP = re.compile(r"Kleiderkammer|Beratung|Deutschkurs für Eltern|Rechtsberatung|Gymnastik|Pilates|Rückbildung|Beckenboden", re.I)
 
 
 def fetch_kreativhaus(start, stop):
@@ -478,7 +478,7 @@ def fetch_berlinmitkind(start, stop):
 
 # ---------- Familienzentrum Weißensee (Kurskalender, JSON vom Plugin "Weekly Class") ----------
 
-FZW_SKIP = re.compile(r"Beratung|Sprechstunde|Geburtstrauma|Yoga|Strick|Schwangeren|ElternRaum", re.I)
+FZW_SKIP = re.compile(r"Beratung|Sprechstunde|Geburtstrauma|Yoga|Pilates|Rückbildung|Beckenboden|Strick|Schwangeren|ElternRaum", re.I)
 
 
 def fetch_weissensee(start, stop):

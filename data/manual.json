@@ -329,14 +329,6 @@
     ]
    ]
   },
-  "haus-turnhalle": {
-   "name": "Turnhalle Justus-von-Liebig-Grundschule",
-   "type": "Turnhalle (Das Haus)",
-   "address": "Liebigstraße 18a, 10247 Berlin",
-   "lat": 52.5186,
-   "lng": 13.4586,
-   "url": "https://www.nestwaerme-berlin.de"
-  },
   "spielzimmer": {
    "name": "Kindercafé Spielzimmer",
    "type": "Kindercafé",
@@ -376,7 +368,8 @@
      "09:00",
      "18:00"
     ]
-   }
+   },
+   "group": "spielen"
   },
   "stz": {
    "name": "Stadtteilzentrum Prenzlauer Berg",
@@ -395,6 +388,45 @@
    "lat": 52.5316,
    "lng": 13.3999,
    "url": "https://www.berlin.de/land/kalender/index.php?c=327&v_ort=38489"
+  },
+  "machmit": {
+   "name": "Machmit! Museum für Kinder",
+   "type": "Kindermuseum",
+   "group": "spielen",
+   "address": "Senefelderstraße 5, 10437 Berlin",
+   "lat": 52.5433,
+   "lng": 13.4176,
+   "url": "https://www.machmitmuseum.de/",
+   "ticketUrl": "https://www.berlin.de/tickets/suche/orte/machmit-museum-fuer-kinder-683a8a45-0548-43d6-acf5-f9faf609daea/",
+   "ageMin": 24,
+   "ageMax": null,
+   "ageLabel": "ab 2 Jahren, gedacht für 3–12",
+   "note": "Mitmach-Museum mit Spiel- und Experimentierstationen in einer ehemaligen Kirche.",
+   "hours": {
+    "3": [
+     "14:00",
+     "18:00"
+    ],
+    "4": [
+     "14:00",
+     "18:00"
+    ],
+    "5": [
+     "14:00",
+     "18:00"
+    ],
+    "6": [
+     "10:00",
+     "18:00"
+    ],
+    "0": [
+     "10:00",
+     "18:00"
+    ]
+   },
+   "hoursNote": "Feiertage und Ferien können abweichen, bitte vorher auf der Website prüfen.",
+   "cost": "9 € ab 2 Jahren, ermäßigt 4,50 €",
+   "signup": "Tickets vor Ort oder online"
   }
  },
  "plans": [
@@ -625,22 +657,6 @@
    "skip": []
   },
   {
-   "id": "haus-di-tanz2",
-   "place": "haus",
-   "weekday": 2,
-   "start": "16:30",
-   "end": "17:15",
-   "title": "Tanzteam Step by Step 2",
-   "ageMin": 72,
-   "ageMax": 108,
-   "note": "Anmeldung: tanzteamstepbystep@gmail.com",
-   "signup": "Anmeldung nötig",
-   "cost": "",
-   "validFrom": "2026-11-06",
-   "validTo": "2027-01-31",
-   "skip": []
-  },
-  {
    "id": "haus-di-theater",
    "place": "haus",
    "weekday": 2,
@@ -696,22 +712,6 @@
    "end": "17:45",
    "title": "Kreativer Kindertanz II",
    "ageMin": 48,
-   "ageMax": null,
-   "note": "Anmeldung: hallo@agnetapoetzsch.de",
-   "signup": "Anmeldung nötig",
-   "cost": "",
-   "validFrom": "2026-11-06",
-   "validTo": "2027-01-31",
-   "skip": []
-  },
-  {
-   "id": "haus-mi-tanz3",
-   "place": "haus",
-   "weekday": 3,
-   "start": "17:45",
-   "end": "18:30",
-   "title": "Kreativer Kindertanz III",
-   "ageMin": 72,
    "ageMax": null,
    "note": "Anmeldung: hallo@agnetapoetzsch.de",
    "signup": "Anmeldung nötig",
@@ -799,44 +799,6 @@
    "validFrom": "2026-11-06",
    "validTo": "2027-01-31",
    "skip": []
-  },
-  {
-   "id": "haus-sa-turnen1",
-   "place": "haus-turnhalle",
-   "weekday": 6,
-   "start": "16:00",
-   "end": "16:40",
-   "title": "Eltern-Kind-Turnen, Gruppe 1",
-   "ageMin": 36,
-   "ageMax": 96,
-   "note": "Nicht in den Schulferien.",
-   "signup": "ohne Anmeldung",
-   "cost": "",
-   "validFrom": "2026-11-07",
-   "validTo": "2027-03-13",
-   "skip": [
-    "2026-12-26",
-    "2027-01-02"
-   ]
-  },
-  {
-   "id": "haus-sa-turnen2",
-   "place": "haus-turnhalle",
-   "weekday": 6,
-   "start": "17:00",
-   "end": "17:40",
-   "title": "Eltern-Kind-Turnen, Gruppe 2",
-   "ageMin": 36,
-   "ageMax": 96,
-   "note": "Nicht in den Schulferien.",
-   "signup": "ohne Anmeldung",
-   "cost": "",
-   "validFrom": "2026-11-07",
-   "validTo": "2027-03-13",
-   "skip": [
-    "2026-12-26",
-    "2027-01-02"
-   ]
   },
   {
    "validFrom": "2026-11-27",

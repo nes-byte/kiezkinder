@@ -466,14 +466,16 @@
      "18:00"
     ]
    },
-   "hoursNote": "Dienstags geschlossen. Läuft gerade ein Workshop, ist der Bereich belegt.",
+   "hoursNote": "Dienstags geschlossen. Workshop-Zeiten stehen auf der Seite der Werkräume.",
    "closed": [
     [
      "2026-12-24",
      "2026-12-24"
     ]
    ],
-   "cost": "kostenlos"
+   "cost": "kostenlos",
+   "warn": "Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.",
+   "linkLabel": "Workshop-Zeiten prüfen"
   },
   "einhorn": {
    "name": "Familienzentrum Einhorn",

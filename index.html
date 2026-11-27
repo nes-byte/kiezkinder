@@ -87,8 +87,22 @@ h1 em{font-style:italic;color:var(--accent)}
 .sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.1;margin:0}
 .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.hl-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);gap:12px;overflow-x:auto;padding:4px 6px 10px 2px;scroll-snap-type:x mandatory}
-@media (min-width:640px){.hl-row{grid-auto-columns:calc(50% - 6px)}}
+.hlwrap{position:relative}
+.hl-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);gap:12px;overflow-x:auto;padding:4px 6px 10px 2px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hl-row::-webkit-scrollbar{display:none}
+@media (min-width:640px){.hl-row{grid-auto-columns:calc(44% - 6px)}}
+/* Scroll hints: soft fade at the edge that has more cards, round arrow buttons, dots below */
+.hlwrap::before,.hlwrap::after{content:"";position:absolute;top:0;bottom:10px;width:36px;pointer-events:none;z-index:1;opacity:0;transition:opacity .2s}
+.hlwrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.hlwrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.hlwrap.more-left::before,.hlwrap.more-right::after{opacity:1}
+.hlnav{display:flex;align-items:center;gap:8px}
+.hlnav button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--surface);font-size:18px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .15s,box-shadow .15s}
+.hlnav button:hover:not(:disabled){transform:translateY(-1px) rotate(-3deg);box-shadow:2px 2px 0 var(--ink)}
+.hlnav button:disabled{opacity:.3;cursor:default}
+.hldots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.hldots span{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;transition:background-color .15s}
+.hldots span.on{background:var(--ink)}
 .hl{scroll-snap-align:start;background:var(--sun);color:var(--chip-ink);border:2px solid var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--ink);min-width:0;text-decoration:none;transition:transform .15s}
 .hl:hover{transform:translateY(-2px) rotate(-.5deg)}
 .hl:nth-child(3n+2){background:var(--rose)}
@@ -224,8 +238,11 @@ footer strong{color:var(--ink)}
 
   <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
     <section aria-labelledby="hl-title">
-      <div class="sectionhead"><h2 id="hl-title">Highlights</h2><span class="count" id="hl-count"></span></div>
-      <div class="hl-row" id="hl"></div>
+      <div class="sectionhead"><h2 id="hl-title">Highlights</h2>
+        <div class="hlnav"><span class="count" id="hl-count"></span>
+          <span id="hl-arrows" hidden style="display:flex;gap:8px"><button type="button" id="hl-prev" aria-label="Vorherige Tipps">‹</button><button type="button" id="hl-next" aria-label="Weitere Tipps">›</button></span></div></div>
+      <div class="hlwrap" id="hlwrap"><div class="hl-row" id="hl"></div></div>
+      <div class="hldots" id="hl-dots" aria-hidden="true"></div>
     </section>
 
     <section aria-labelledby="open-title" style="display:flex;flex-direction:column;gap:12px" id="open-section">
@@ -577,7 +594,30 @@ footer strong{color:var(--ink)}
     fn.hidden = !state.place || state.view!=='list';
     if (state.place) document.getElementById('filternote-text').textContent = 'Nur: '+placeName(state.place);
     renderHighlights(); renderOpen(); renderList(); renderMap();
+    document.getElementById('hl').scrollLeft = 0; requestAnimationFrame(hlHints);
   }
+
+  // Highlights scroll: arrows, edge fade and dots show that there are more cards to the side
+  function hlHints(){
+    const row = document.getElementById('hl'), cards = [...row.querySelectorAll('.hl')];
+    const max = row.scrollWidth - row.clientWidth, more = max > 4;
+    document.getElementById('hl-arrows').hidden = !more;
+    document.getElementById('hl-prev').disabled = row.scrollLeft <= 4;
+    document.getElementById('hl-next').disabled = row.scrollLeft >= max - 4;
+    const w = document.getElementById('hlwrap');
+    w.classList.toggle('more-left', more && row.scrollLeft > 4); w.classList.toggle('more-right', more && row.scrollLeft < max - 4);
+    const dots = document.getElementById('hl-dots');
+    if (!more){ dots.replaceChildren(); return; }
+    if (dots.children.length !== cards.length) dots.replaceChildren(...cards.map(()=>document.createElement('span')));
+    const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+    const first = Math.round(row.scrollLeft / step), shown = Math.max(1, Math.round(row.clientWidth / step));
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on', i>=first && i<first+shown));
+  }
+  const hlStep = dir => { const row = document.getElementById('hl'), c = row.querySelector('.hl'); row.scrollBy({left: dir*(c ? c.offsetWidth+12 : 240), behavior:'smooth'}); };
+  document.getElementById('hl-prev').addEventListener('click',()=>hlStep(-1));
+  document.getElementById('hl-next').addEventListener('click',()=>hlStep(1));
+  document.getElementById('hl').addEventListener('scroll', ()=>requestAnimationFrame(hlHints), {passive:true});
+  addEventListener('resize', hlHints);
 
   document.getElementById('wk-this').addEventListener('click',()=>{state.week='this';render();});
   document.getElementById('wk-next').addEventListener('click',()=>{state.week='next';render();});

@@ -512,13 +512,75 @@ def fetch_weissensee(start, stop):
     return events
 
 
+# ---------- Humboldt Forum (offene Termin-Schnittstelle der Website) ----------
+
+HUFO_API = "https://www.humboldtforum.org/wp-json/humboldt/v1/event/items?&lang=de&targetgroup[]=454"
+HUFO_GENRES = re.compile(r"Lesung|Schauspiel|Film|Drop-In|Konzert|Workshop", re.I)
+HUFO_ALWAYS = re.compile(r"Bunte Paläste|Elternzeit|Bilderbuchkino", re.I)
+
+
+def fetch_humboldt(start, stop):
+    """Kinder- und Familientermine bis 6 Jahre: Lesungen, Bilderbuchkino, Theater, offene Angebote.
+    Führungen, Kindergeburtstage und Angebote ab 6 Jahren bleiben draußen."""
+    print("Humboldt Forum")
+    html = get(HUFO_API)
+    if not html:
+        return []
+    data = json.loads(html)
+    events = []
+    for e in data.get("events", []):
+        if e.get("type") != "event":
+            continue
+        title = " ".join((e.get("title") or "").split())
+        genres = " ".join(g["text"] for g in e.get("genre_details") or [])
+        age_txt = " ".join(a["text"] for a in e.get("age_details") or [])
+        acf = e.get("acf") or {}
+        sub = acf.get("subline") or ""
+        if re.search(r"Führung|Geburtstag", genres + " " + title, re.I):
+            continue
+        lo, hi = parse_age(age_txt) if age_txt else (None, None)
+        if HUFO_ALWAYS.search(title + " " + sub):
+            pass
+        elif lo is not None:
+            if lo >= 72:
+                continue  # erst ab 6 Jahren
+        elif not re.search(r"Lesung|Schauspiel", genres):
+            continue  # ohne Altersangabe nur Lesungen und Theater
+        if "Bunte Paläste" in title and lo is None:
+            lo = 36
+        if "Elternzeit" in title and lo is None:
+            lo, hi = 0, 12
+        place = (e.get("place_details") or {}).get("place") or ""
+        for t in acf.get("times") or []:
+            if (t.get("status") or "").upper() == "CANCELED":
+                continue
+            m = re.match(r"(\d{4})(\d{2})(\d{2}) (\d{2}:\d{2})", t.get("start") or "")
+            if not m:
+                continue
+            d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if not (start <= d <= stop):
+                continue
+            info = t.get("info") or (acf.get("planning") or {}).get("price") or ""
+            events.append({
+                "date": d.isoformat(), "start": m.group(4), "end": t.get("end") or "",
+                "title": title, "place": "hufo",
+                "venue": place if place and place != "Humboldt Forum" else "",
+                "ageMin": lo, "ageMax": hi, "ageLabel": age_label(lo, hi),
+                "note": sub, "cost": "kostenlos" if re.search(r"kostenfrei|^0 EUR$", info) else info.strip(),
+                "signup": "Ticket nötig" if (t.get("status") or "").upper() == "BUY" else "ohne Anmeldung",
+                "highlight": bool(re.search(r"Bilderbuchkino|Lesung|Schauspiel", genres)),
+                "url": e.get("permalink") or "", "source": "auto",
+            })
+    return events
+
+
 def source_of(e):
     p = e.get("place", "")
     if e.get("via") == "berlinmitkind.de" or p.startswith("bmk-"):
         return "berlinmitkind.de"
     if p in {v[2] for v in LIBRARIES.values()}:
         return "Bibliotheken"
-    return {"kh": "KREATIVHAUS", "fzw": "Familienzentrum Weißensee"}.get(p, "")
+    return {"kh": "KREATIVHAUS", "fzw": "Familienzentrum Weißensee", "hufo": "Humboldt Forum"}.get(p, "")
 
 
 def main():
@@ -537,7 +599,7 @@ def main():
         problems.append(f"berlinmitkind.de: {e}")
         failed.add("berlinmitkind.de")
     for name, fn in (("Bibliotheken", fetch_libraries), ("KREATIVHAUS", fetch_kreativhaus),
-                     ("Familienzentrum Weißensee", fetch_weissensee)):
+                     ("Familienzentrum Weißensee", fetch_weissensee), ("Humboldt Forum", fetch_humboldt)):
         try:
             got = fn(today, stop)
             print(f"{name}: {len(got)} Termine")

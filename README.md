@@ -16,6 +16,7 @@ Orte und Termine für Kinder von 0 bis 6 Jahren außerhalb der Kita, in Prenzlau
 |---|---|---|
 | Stadtbibliotheken Pankow und Mitte (berlin.de) | Kinder-Termine von Wasserturm, Tucholsky, Böll und Philipp-Schaeffer | diese 4 Bibliotheken |
 | KREATIVHAUS (Fischerinsel) | Kategorie „Familie & Kinder“ | Fischerinsel |
+| Humboldt Forum | Kinder- und Familientermine bis 6 Jahre (Lesungen, Bilderbuchkino, Theater, Bunte Paläste, Elternzeit) über die offene Termin-Schnittstelle der Website | Schloßplatz |
 | Familienzentrum Weißensee | Kurskalender ohne reine Beratungs- und Erwachsenenangebote | Mahlerstraße 4 |
 | berlinmitkind.de (HIMBEER Verlag) | Veranstaltungskalender, Altersgruppen Baby und Kita | nur Orte mit PLZ in Prenzlauer Berg, Mitte-Ost und Friedrichshain |
 

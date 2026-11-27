@@ -396,11 +396,10 @@
    "address": "Senefelderstraße 5, 10437 Berlin",
    "lat": 52.5433,
    "lng": 13.4176,
-   "url": "https://www.machmitmuseum.de/",
-   "ticketUrl": "https://www.berlin.de/tickets/suche/orte/machmit-museum-fuer-kinder-683a8a45-0548-43d6-acf5-f9faf609daea/",
+   "url": "https://machmitmuseum.de/besuch-4/besuch-als-familie-neu/",
    "ageMin": 24,
    "ageMax": null,
-   "ageLabel": "ab 2 Jahren, gedacht für 3–12",
+   "ageLabel": "ab 2 Jahren",
    "note": "Mitmach-Museum mit Spiel- und Experimentierstationen in einer ehemaligen Kirche.",
    "hours": {
     "3": [
@@ -424,9 +423,70 @@
      "18:00"
     ]
    },
-   "hoursNote": "Feiertage und Ferien können abweichen, bitte vorher auf der Website prüfen.",
-   "cost": "9 € ab 2 Jahren, ermäßigt 4,50 €",
-   "signup": "Tickets vor Ort oder online"
+   "hoursNote": "Kinder aus Pankow: am 1. Mittwoch im Monat freier Eintritt. Tickets online oder an der Kasse.",
+   "cost": "9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €",
+   "signup": "ohne Anmeldung",
+   "linkLabel": "Öffnungszeiten & Tickets"
+  },
+  "hufo": {
+   "name": "Humboldt Forum – Familienbereich in den Werkräumen",
+   "type": "Familienbereich",
+   "address": "Schloßplatz, 10178 Berlin (1. Obergeschoss)",
+   "lat": 52.5174,
+   "lng": 13.4021,
+   "url": "https://www.humboldtforum.org/de/besuch/werkraeume/",
+   "eventsUrl": "https://www.humboldtforum.org/de/angebote/fuer-wen/kinder-und-familien/",
+   "ageMin": 0,
+   "ageMax": null,
+   "ageLabel": "besonders für Babys und Kleinkinder",
+   "note": "Versteckte Spielecke mit Krabbelgang. Außerhalb der Workshopzeiten frei nutzbar.",
+   "hours": {
+    "1": [
+     "10:30",
+     "18:00"
+    ],
+    "3": [
+     "10:30",
+     "18:00"
+    ],
+    "4": [
+     "10:30",
+     "18:00"
+    ],
+    "5": [
+     "10:30",
+     "18:00"
+    ],
+    "6": [
+     "10:30",
+     "18:00"
+    ],
+    "0": [
+     "10:30",
+     "18:00"
+    ]
+   },
+   "hoursNote": "Dienstags geschlossen. Läuft gerade ein Workshop, ist der Bereich belegt.",
+   "closed": [
+    [
+     "2026-12-24",
+     "2026-12-24"
+    ]
+   ],
+   "cost": "kostenlos"
+  },
+  "einhorn": {
+   "name": "Familienzentrum Einhorn",
+   "type": "Familienzentrum",
+   "address": "Fredersdorfer Straße 10, 10243 Berlin",
+   "lat": 52.5134,
+   "lng": 13.4317,
+   "url": "https://padlet.com/Familienzentrum_Einhorn_Fredersdorferstrasse_10_10243_Berlin/willkommen-im-familienzentrum-einhorn-friedrichshain-317unwrrsp7a6hbi",
+   "programUrl": "https://padlet.com/Familienzentrum_Einhorn_Fredersdorferstrasse_10_10243_Berlin/willkommen-im-familienzentrum-einhorn-friedrichshain-317unwrrsp7a6hbi",
+   "note": "Jeden Monat ein neues Programm, jede Woche zum Beispiel Bilderbuchkino oder offener Spielraum. Wann was stattfindet, steht im Monatsprogramm.",
+   "ageMin": 0,
+   "ageMax": null,
+   "cost": "meist kostenlos"
   }
  },
  "plans": [

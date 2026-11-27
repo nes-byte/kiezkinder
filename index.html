@@ -32,10 +32,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .topbar{position:relative;z-index:30;background:var(--surface);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
   padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:760px){.topbar{position:sticky;top:0}}
-.logo{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1;color:var(--accent);display:flex;letter-spacing:.01em}
-.logo span{display:inline-block}
-.logo span:nth-child(3n){transform:rotate(-5deg)} .logo span:nth-child(odd){transform:translateY(1px)}
-.logo span:nth-child(2){color:#E08A2E} .logo span:nth-child(5){color:#D4507A}
+.logo{display:block;line-height:0;padding:2px 0;transition:transform .15s}
+.logo:hover{transform:rotate(-2deg) scale(1.03)}
+.logo img{height:32px;width:auto;display:block}
 .filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:0}
 @media (min-width:1000px){.topbar{flex-wrap:nowrap}}
 .fpill{position:relative}
@@ -162,6 +161,8 @@ details.op[open] .op-top::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 .hd.now{outline:2.5px solid var(--accent);outline-offset:-2.5px}
 .openline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;background:var(--surface);border:1.5px dashed var(--muted);border-radius:var(--r);padding:10px 14px}
 .openline .lab{font-weight:700}
+.langbtn{min-width:46px;background:var(--surface)}
+.langbtn:hover{background:var(--sky)}
 #play-section .op{box-shadow:4px 4px 0 var(--peach)}
 .ticket{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;transition:transform .15s}
 .ticket:hover{transform:translateY(-1px) rotate(-2deg)}
@@ -195,82 +196,83 @@ footer strong{color:var(--ink)}
 </head>
 <body>
 <header class="topbar" id="topbar">
-  <p class="logo" aria-label="Playces"><span>P</span><span>l</span><span>a</span><span>y</span><span>c</span><span>e</span><span>s</span></p>
-  <div class="filters" role="toolbar" aria-label="Filter">
-    <div class="seg" role="group" aria-label="Woche wählen">
-      <button id="wk-this" type="button" aria-pressed="true">Diese Woche</button>
-      <button id="wk-next" type="button" aria-pressed="false">Nächste Woche</button>
+  <a class="logo" href="./"><img src="logo_playces.svg" alt="Playces" width="135" height="31"></a>
+  <div class="filters" role="toolbar" aria-label="Filter" data-ta="Filter">
+    <div class="seg" role="group" aria-label="Woche wählen" data-ta="Woche wählen">
+      <button id="wk-this" type="button" aria-pressed="true" data-t="Diese Woche">Diese Woche</button>
+      <button id="wk-next" type="button" aria-pressed="false" data-t="Nächste Woche">Nächste Woche</button>
     </div>
-    <details class="fpill" id="f-age"><summary><span id="f-age-v">Alle Alter</span></summary>
-      <div class="panel" role="group" aria-label="Alter">
-        <button class="chip" type="button" data-age="all" data-label="Alle Alter">Alle Alter</button>
-        <button class="chip" type="button" data-age="baby" data-label="Baby 0–1" data-c="var(--mint)">Baby 0–1</button>
-        <button class="chip" type="button" data-age="klein" data-label="Kleinkind 1–3" data-c="var(--sun)">Kleinkind 1–3</button>
-        <button class="chip" type="button" data-age="kita" data-label="Kita 3–6" data-c="var(--rose)">Kita 3–6</button>
+    <details class="fpill" id="f-age"><summary><span id="f-age-v" data-t="Alle Alter">Alle Alter</span></summary>
+      <div class="panel" role="group" aria-label="Alter" data-ta="Alter">
+        <button class="chip" type="button" data-age="all" data-label="Alle Alter" data-t="Alle Alter">Alle Alter</button>
+        <button class="chip" type="button" data-age="baby" data-label="Baby 0–1" data-c="var(--mint)" data-t="Baby 0–1">Baby 0–1</button>
+        <button class="chip" type="button" data-age="klein" data-label="Kleinkind 1–3" data-c="var(--sun)" data-t="Kleinkind 1–3">Kleinkind 1–3</button>
+        <button class="chip" type="button" data-age="kita" data-label="Kita 3–6" data-c="var(--rose)" data-t="Kita 3–6">Kita 3–6</button>
       </div></details>
-    <details class="fpill" id="f-kiez"><summary><span id="f-kiez-v">Alle Kieze</span></summary>
-      <div class="panel" role="group" aria-label="Kiez">
-        <button class="chip" type="button" data-kiez="all" data-label="Alle Kieze">Alle Kieze</button>
+    <details class="fpill" id="f-kiez"><summary><span id="f-kiez-v" data-t="Alle Kieze">Alle Kieze</span></summary>
+      <div class="panel" role="group" aria-label="Kiez" data-ta="Kiez">
+        <button class="chip" type="button" data-kiez="all" data-label="Alle Kieze" data-t="Alle Kieze">Alle Kieze</button>
         <button class="chip" type="button" data-kiez="pb" data-label="Prenzlauer Berg" data-c="var(--sky)">Prenzlauer Berg</button>
         <button class="chip" type="button" data-kiez="mitte" data-label="Mitte" data-c="var(--peach)">Mitte</button>
         <button class="chip" type="button" data-kiez="fhain" data-label="Friedrichshain" data-c="var(--rose)">Friedrichshain</button>
         <button class="chip" type="button" data-kiez="weissensee" data-label="Weißensee" data-c="var(--mint)">Weißensee</button>
       </div></details>
-    <details class="fpill" id="f-cat"><summary><span id="f-cat-v">Alle Bereiche</span></summary>
-      <div class="panel" role="group" aria-label="Bereich">
-        <button class="chip bchip" type="button" data-cat="all" data-label="Alle Bereiche">Alles</button>
-        <button class="chip bchip" type="button" data-cat="treff" data-label="Offene Treffs">Offene Treffs</button>
-        <button class="chip bchip" type="button" data-cat="bewegung" data-label="Bewegung">Bewegung</button>
-        <button class="chip bchip" type="button" data-cat="musik" data-label="Musik">Musik</button>
-        <button class="chip bchip" type="button" data-cat="lesen" data-label="Bücher &amp; Theater">Bücher, Sprache &amp; Theater</button>
-        <button class="chip bchip" type="button" data-cat="kreativ" data-label="Basteln">Basteln</button>
-        <button class="chip bchip" type="button" data-cat="besonders" data-label="Feste &amp; Besonderes">Feste &amp; Besonderes</button>
+    <details class="fpill" id="f-cat"><summary><span id="f-cat-v" data-t="Alle Bereiche">Alle Bereiche</span></summary>
+      <div class="panel" role="group" aria-label="Bereich" data-ta="Bereich">
+        <button class="chip bchip" type="button" data-cat="all" data-label="Alle Bereiche" data-t="Alles">Alles</button>
+        <button class="chip bchip" type="button" data-cat="treff" data-label="Offene Treffs" data-t="Offene Treffs">Offene Treffs</button>
+        <button class="chip bchip" type="button" data-cat="bewegung" data-label="Bewegung" data-t="Bewegung">Bewegung</button>
+        <button class="chip bchip" type="button" data-cat="musik" data-label="Musik" data-t="Musik">Musik</button>
+        <button class="chip bchip" type="button" data-cat="lesen" data-label="Bücher &amp; Theater" data-t="Bücher, Sprache &amp; Theater">Bücher, Sprache &amp; Theater</button>
+        <button class="chip bchip" type="button" data-cat="kreativ" data-label="Basteln" data-t="Basteln">Basteln</button>
+        <button class="chip bchip" type="button" data-cat="besonders" data-label="Feste &amp; Besonderes" data-t="Feste &amp; Besonderes">Feste &amp; Besonderes</button>
       </div></details>
-    <button class="chip fchip" type="button" id="free" aria-pressed="false">Ohne Anmeldung</button>
+    <button class="chip fchip" type="button" id="free" aria-pressed="false" data-t="Ohne Anmeldung">Ohne Anmeldung</button>
+    <button class="chip langbtn" type="button" id="lang" aria-label="Sprache wechseln / switch language">EN</button>
   </div>
 </header>
 
 <div class="wrap">
   <header>
-    <h1>Wohin heute mit den Kleinen?</h1>
+    <h1 data-t="Wohin heute mit den Kleinen?">Wohin heute mit den Kleinen?</h1>
     <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
-    <p class="sub">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee. <span id="stand"></span></p>
+    <p class="sub"><span data-t="Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.</span> <span id="stand"></span></p>
   </header>
 
-  <div id="loading" class="loading">Termine werden geladen …</div>
+  <div id="loading" class="loading" data-t="Termine werden geladen …">Termine werden geladen …</div>
 
   <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
     <section aria-labelledby="hl-title">
-      <div class="sectionhead"><h2 id="hl-title">Highlights</h2>
+      <div class="sectionhead"><h2 id="hl-title" data-t="Highlights">Highlights</h2>
         <div class="hlnav"><span class="count" id="hl-count"></span>
-          <span id="hl-arrows" hidden style="display:flex;gap:8px"><button type="button" id="hl-prev" aria-label="Vorherige Tipps">‹</button><button type="button" id="hl-next" aria-label="Weitere Tipps">›</button></span></div></div>
+          <span id="hl-arrows" hidden style="display:flex;gap:8px"><button type="button" id="hl-prev" aria-label="Vorherige Tipps" data-ta="Vorherige Tipps">‹</button><button type="button" id="hl-next" aria-label="Weitere Tipps" data-ta="Weitere Tipps">›</button></span></div></div>
       <div class="hlwrap" id="hlwrap"><div class="hl-row" id="hl"></div></div>
       <div class="hldots" id="hl-dots" aria-hidden="true"></div>
     </section>
 
     <section aria-labelledby="open-title" style="display:flex;flex-direction:column;gap:12px" id="open-section">
-      <div class="sectionhead"><h2 id="open-title">Einfach hingehen</h2><span class="count">ohne Termin, zu den Öffnungszeiten</span></div>
+      <div class="sectionhead"><h2 id="open-title" data-t="Einfach hingehen">Einfach hingehen</h2><span class="count" data-t="ohne Termin, zu den Öffnungszeiten">ohne Termin, zu den Öffnungszeiten</span></div>
       <div id="openplaces" class="openlist"></div>
     </section>
 
     <section aria-labelledby="play-title" style="display:flex;flex-direction:column;gap:12px" id="play-section" hidden>
-      <div class="sectionhead"><h2 id="play-title">Drinnen spielen</h2><span class="count">Kindercafés und Museen, meist mit Eintritt</span></div>
+      <div class="sectionhead"><h2 id="play-title" data-t="Drinnen spielen">Drinnen spielen</h2><span class="count" data-t="Kindercafés und Museen, meist mit Eintritt">Kindercafés und Museen, meist mit Eintritt</span></div>
       <div id="playplaces" class="openlist"></div>
     </section>
 
     <section aria-labelledby="all-title" style="display:flex;flex-direction:column;gap:14px">
       <div class="sectionhead">
-        <h2 id="all-title">Alle Termine</h2>
+        <h2 id="all-title" data-t="Alle Termine">Alle Termine</h2>
         <div class="tabs" role="tablist">
-          <button class="tab" role="tab" id="tab-list" aria-selected="true" type="button">Liste</button>
-          <button class="tab" role="tab" id="tab-map" aria-selected="false" type="button">Karte</button>
+          <button class="tab" role="tab" id="tab-list" aria-selected="true" type="button" data-t="Liste">Liste</button>
+          <button class="tab" role="tab" id="tab-map" aria-selected="false" type="button" data-t="Karte">Karte</button>
         </div>
       </div>
-      <div id="filternote" hidden class="filternote"><span id="filternote-text"></span><button type="button" id="clearplace">Alle Orte zeigen</button></div>
+      <div id="filternote" hidden class="filternote"><span id="filternote-text"></span><button type="button" id="clearplace" data-t="Alle Orte zeigen">Alle Orte zeigen</button></div>
       <div id="view-list" style="display:flex;flex-direction:column;gap:18px"></div>
       <div id="view-map" hidden>
         <div class="mapcard">
-          <svg id="map" viewBox="0 0 432 552" role="img" aria-label="Kiezkarte mit den Orten"></svg>
+          <svg id="map" viewBox="0 0 432 552" role="img" aria-label="Kiezkarte mit den Orten" data-ta="Kiezkarte mit den Orten"></svg>
           <div class="legend" id="legend"></div>
         </div>
       </div>
@@ -278,14 +280,15 @@ footer strong{color:var(--ink)}
   </div>
 
   <a id="suggest" class="suggest" hidden target="_blank" rel="noopener">
-    <span><b>Etwas entdeckt, das hier fehlt?</b><br>Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.</span>
-    <span class="suggest-btn">Termin vorschlagen ↗</span>
+    <span><b data-t="Etwas entdeckt, das hier fehlt?">Etwas entdeckt, das hier fehlt?</b><br data-t="Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.">Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.</span>
+    <span class="suggest-btn" data-t="Termin vorschlagen ↗">Termin vorschlagen ↗</span>
   </a>
 
   <footer>
-    <p><strong>Ohne Gewähr.</strong> Termine ändern sich manchmal kurzfristig. Schau vor dem Losgehen kurz auf die Seite der Einrichtung, der Link steht bei jedem Termin.</p>
+    <p><strong data-t="Ohne Gewähr.">Ohne Gewähr.</strong> <span data-t="Termine ändern sich manchmal kurzfristig. Schau vor dem Losgehen kurz auf die Seite der Einrichtung, der Link steht bei jedem Termin.">Termine ändern sich manchmal kurzfristig. Schau vor dem Losgehen kurz auf die Seite der Einrichtung, der Link steht bei jedem Termin.</span></p>
     <p id="sources"></p>
-    <p>Die Kartenpositionen sind ungefähr.</p>
+    <p class="en-only" hidden>Event titles and descriptions come from the venues and are shown in German.</p>
+    <p data-t="Die Kartenpositionen sind ungefähr.">Die Kartenpositionen sind ungefähr.</p>
   </footer>
 </div>
 
@@ -311,10 +314,81 @@ footer strong{color:var(--ink)}
     throw new Error(name + ' nicht gefunden');
   }
 
-  const DAYS = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-  const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  let DAYS = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  let WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   const WD_ORDER = [1,2,3,4,5,6,0];
-  const MON = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+  let MON = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+
+  // ---- Language: German by default, English via the switch in the nav bar ----
+  const L10N = {
+    de: { DAYS:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], WD:['So','Mo','Di','Mi','Do','Fr','Sa'],
+          MON:['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'] },
+    en: { DAYS:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], WD:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+          MON:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] }
+  };
+  const EN = {
+    'Diese Woche':'This week','Nächste Woche':'Next week','Alle Alter':'All ages','Baby 0–1':'Baby 0–1','Kleinkind 1–3':'Toddler 1–3','Kita 3–6':'Preschool 3–6',
+    'Alle Kieze':'All areas','Alle Bereiche':'All activities','Alles':'Everything','Offene Treffs':'Drop-in groups','Bewegung':'Movement','Musik':'Music',
+    'Bücher, Sprache & Theater':'Books, language & theatre','Bücher & Theater':'Books & theatre','Basteln':'Arts & crafts','Feste & Besonderes':'Festivals & specials',
+    'Ohne Anmeldung':'No sign-up','Wohin heute mit den Kleinen?':'Where to go with the little ones today?',
+    'Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.':
+      'Places and events for children aged 0 to 6, outside daycare: family centres, libraries, cafés and more in Prenzlauer Berg, Mitte, Friedrichshain and Weißensee.',
+    'Termine werden geladen …':'Loading events …','Highlights':'Highlights','Einfach hingehen':'Just drop by','ohne Termin, zu den Öffnungszeiten':'no booking, during opening hours',
+    'Drinnen spielen':'Indoor play','Kindercafés und Museen, meist mit Eintritt':'Kids’ cafés and museums, usually with admission',
+    'Alle Termine':'All events','Liste':'List','Karte':'Map','Alle Orte zeigen':'Show all places','Etwas entdeckt, das hier fehlt?':'Found something that’s missing here?',
+    'Schlag einen Termin vor. Er erscheint, sobald er geprüft ist.':'Suggest an event. It appears once it has been checked.','Termin vorschlagen ↗':'Suggest an event ↗',
+    'Ohne Gewähr.':'No guarantee.','Termine ändern sich manchmal kurzfristig. Schau vor dem Losgehen kurz auf die Seite der Einrichtung, der Link steht bei jedem Termin.':
+      'Events sometimes change at short notice. Check the venue’s page before you go – every event links to it.',
+    'Die Kartenpositionen sind ungefähr.':'Map positions are approximate.',
+    'Filter':'Filters','Woche wählen':'Choose week','Alter':'Age','Kiez':'Area','Bereich':'Activity','Vorherige Tipps':'Previous tips','Weitere Tipps':'More tips','Kiezkarte mit den Orten':'Map of the places',
+    ' Tipp':' tip',' Tipps':' tips',
+    'Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.':'No highlights for this selection. All regular events are listed below.',
+    'Für diese Auswahl ist noch kein Ort eingetragen.':'No place listed for this selection yet.',
+    'Programm wechselt monatlich':'Programme changes monthly','Heute geschlossen':'Closed today','Jetzt offen bis ':'Open now until ','Öffnungszeiten prüfen':'Check opening hours',
+    'Heute ab ':'Today from ','Morgen ab ':'Tomorrow from ','Wieder ':'Next: ',' ab ':' from ','Öffnungszeiten':'Opening hours','zu':'closed','heute zu':'closed today','heute ':'today ',' und ':' and ',
+    'Tickets ↗':'Tickets ↗','Zum Monatsprogramm ↗':'Monthly programme ↗','Programm für Kinder ↗':'Kids’ programme ↗','Zur Seite der Einrichtung':'Venue website','Zur Seite der Einrichtung ↗':'Venue website ↗',
+    'Öffnungszeiten & Tickets':'Opening hours & tickets',
+    'Die Online-Kalender sind bis ':'Online calendars are loaded up to ',' geladen. Spätere Termine kommen beim nächsten Abruf dazu.':'. Later events will be added with the next update.',
+    'Keine Termine für diese Auswahl. Probier einen anderen Kiez, Bereich, eine andere Altersgruppe oder die andere Woche.':'No events for this selection. Try another area, activity, age group or the other week.',
+    'Einfach hingehen:':'Just drop by:',' weitere':' more','Mehr bei ':'More at ',' offene Tage':' open days',' Termine':' events','Offen ':'Open ','zeigen →':'show →','Nur: ':'Only: ',
+    'Aktualisiert am ':'Updated ','Dabei: ':'Included: ',' sowie ':' plus ',' weitere Orte aus dem Veranstaltungskalender von berlinmitkind.de (HIMBEER).':' more places from the berlinmitkind.de (HIMBEER) calendar.',
+    'Die Termine konnten nicht geladen werden. Bitte die Seite neu laden. (':'Events could not be loaded. Please reload the page. (',
+    // values that come from the data
+    'kostenlos':'free','meist kostenlos':'usually free','kostenpflichtig':'paid','evtl. kostenpflichtig':'may cost','Materialbeitrag':'materials fee','Spende erbeten':'donation welcome',
+    'ohne Anmeldung':'no sign-up','Anmeldung nötig':'sign-up required','Voranmeldung evtl. nötig':'sign-up may be needed','Anmeldung erwünscht':'sign-up requested','Anmeldung erbeten':'sign-up requested',
+    'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
+    'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
+    'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
+    'Alter siehe Link':'Age: see link','heute':'today','bis ':'until ','ganztags':'all day',
+    '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
+    '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
+    '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
+    'Mitgliedschaft 30 €/Monat':'membership €30/month','kostenlos, Spende willkommen':'free, donations welcome','kostenlos, Spenden willkommen':'free, donations welcome',
+    'Anmeldung nötig, Probetraining möglich':'sign-up required, trial session possible','Tickets vorab buchen':'book tickets in advance',
+    'Kurs (Verein)':'Course (club)','Kurse':'Courses','Familien':'Families','alle Alter':'all ages','besonders für Babys und Kleinkinder':'especially for babies and toddlers','ab 2 Jahren':'from 2 years'
+  };
+  let LANG = 'de';
+  try{ LANG = localStorage.getItem('playces-lang') || ((navigator.language||'de').toLowerCase().startsWith('de') ? 'de' : 'en'); }catch(e){}
+  if (!(LANG in L10N)) LANG = 'de';
+  const T = de => LANG==='en' && EN[de]!=null ? EN[de] : de;
+  // Free text from the data: exact matches, then common age patterns
+  function TD(v){
+    if (LANG!=='en' || !v) return v;
+    if (EN[v]!=null) return EN[v];
+    return v.replace(/^ab (\d+(?:,\d)?) (Jahren|Jahre|Monaten|Monate)$/, (m,n,u)=>'from '+n.replace(',','.')+(u.startsWith('J')?' years':' months'))
+            .replace(/^bis (\d+(?:,\d)?) (Jahre|Monate)$/, (m,n,u)=>'up to '+n.replace(',','.')+(u.startsWith('J')?' years':' months'))
+            .replace(/^Anmeldung( ab [\d.]+)?: /, (m,d)=>'sign-up'+(d? ' from'+d.slice(3) : '')+': ')
+            .replace(/^(\d+(?:,\d)?)–(\d+(?:,\d)?) (Jahre|Monate)$/, (m,a,b,u)=>a.replace(',','.')+'–'+b.replace(',','.')+(u.startsWith('J')?' years':' months'));
+  }
+  function applyLang(){
+    DAYS = L10N[LANG].DAYS; WD = L10N[LANG].WD; MON = L10N[LANG].MON;
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-t]').forEach(n => n.textContent = T(n.dataset.t));
+    document.querySelectorAll('[data-ta]').forEach(n => n.setAttribute('aria-label', T(n.dataset.ta)));
+    document.querySelectorAll('.en-only').forEach(n => n.hidden = LANG!=='en');
+    const b = document.getElementById('lang'); b.textContent = LANG==='en' ? 'DE' : 'EN';
+    b.title = LANG==='en' ? 'Auf Deutsch anzeigen' : 'Show in English';
+  }
   const AGE = { all:null, baby:[0,12], klein:[12,36], kita:[36,72] };
   const pinColors = ['var(--sky)','var(--peach)','var(--lilac)','var(--sun)','var(--pink)','var(--teal)'];
 
@@ -362,13 +436,17 @@ footer strong{color:var(--ink)}
   let P = {}, EVENTS = [], META = {};
 
   function ageLabel(lo, hi, e){
-    if (lo==null && hi==null) return e && e.source==='auto' ? 'Alter siehe Link' : 'Familien';
-    const y = m => (m % 12 === 0) ? (m/12)+'' : (m/12).toFixed(1).replace('.',',');
-    if (hi==null) return lo < 24 && lo % 12 ? 'ab '+lo+' Monaten' : 'ab '+y(lo)+' Jahren';
-    if (!lo) return hi <= 24 ? 'bis '+hi+' Monate' : 'bis '+y(hi)+' Jahre';
-    if (hi <= 24) return lo+'–'+hi+' Monate';
-    return y(lo)+'–'+y(hi)+' Jahre';
+    if (lo==null && hi==null) return T(e && e.source==='auto' ? 'Alter siehe Link' : 'Familien');
+    const en = LANG==='en';
+    const y = m => (m % 12 === 0) ? (m/12)+'' : (m/12).toFixed(1).replace('.', en ? '.' : ',');
+    const Y = en ? ' years' : ' Jahre', M = en ? ' months' : ' Monate';
+    if (hi==null) return lo < 24 && lo % 12 ? (en ? 'from '+lo+M : 'ab '+lo+' Monaten') : (en ? 'from '+y(lo)+Y : 'ab '+y(lo)+' Jahren');
+    if (!lo) return hi <= 24 ? (en ? 'up to ' : 'bis ')+hi+M : (en ? 'up to ' : 'bis ')+y(hi)+Y;
+    if (hi <= 24) return lo+'–'+hi+M;
+    return y(lo)+'–'+y(hi)+Y;
   }
+  // Age text: in English always built from the numbers, in German the venue's own wording wins
+  const ageTxt = e => (LANG==='en' && (e.ageMin!=null || e.ageMax!=null)) ? ageLabel(e.ageMin, e.ageMax, e) : (TD(e.ageLabel) || ageLabel(e.ageMin, e.ageMax, e));
   function expandPlans(plans, from, to){
     const out = [];
     for (let d = parse(from); fmt(d) <= to; d = addDays(d,1)){
@@ -409,33 +487,34 @@ footer strong{color:var(--ink)}
     for (const c of kids.flat()){ if (c==null||c===false||c==='') continue; n.append(c.nodeType? c : document.createTextNode(c)); }
     return n;
   }
-  function dayLabel(ds){ const d = parse(ds); return { name: DAYS[d.getUTCDay()], date: d.getUTCDate()+'. '+MON[d.getUTCMonth()] }; }
+  function dayLabel(ds){ const d = parse(ds); return { name: DAYS[d.getUTCDay()], date: LANG==='en' ? MON[d.getUTCMonth()]+' '+d.getUTCDate() : d.getUTCDate()+'. '+MON[d.getUTCMonth()] }; }
   const placeName = id => (P[id] && P[id].name) || id;
   function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10-(innerWidth>=760?document.getElementById('topbar').offsetHeight:0),behavior:'smooth'}); }
 
   function renderHighlights(){
     const box = document.getElementById('hl'); box.replaceChildren();
     const list = EVENTS.filter(e => e.highlight && inWeek(e) && ageMatch(e) && catMatch(e) && freeMatch(e) && kiezMatch(e)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-    document.getElementById('hl-count').textContent = list.length ? list.length + (list.length===1?' Tipp':' Tipps') : '';
-    if (!list.length){ box.append(el('div',{class:'empty'},'Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.')); return; }
+    document.getElementById('hl-count').textContent = list.length ? list.length + T(list.length===1?' Tipp':' Tipps') : '';
+    if (!list.length){ box.append(el('div',{class:'empty'},T('Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.'))); return; }
     for (const e of list){
       const d = dayLabel(e.date);
       box.append(el('a',{class:'hl',href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
         el('span',{class:'when'}, d.name+', '+d.date+(e.start?' · '+e.start:'')),
         el('h3',null,e.title),
         el('span',{class:'where'}, placeName(e.place)),
-        el('div',{class:'tags'}, el('span',{class:'tag plain'}, e.ageLabel || ageLabel(e.ageMin,e.ageMax,e)), e.cost==='kostenlos'? el('span',{class:'tag plain'},'kostenlos'):null)
+        el('div',{class:'tags'}, el('span',{class:'tag plain'}, ageTxt(e)), e.cost==='kostenlos'? el('span',{class:'tag plain'},T('kostenlos')):null)
       ));
     }
   }
 
   const openIds = () => Object.keys(P).filter(id => P[id].hours && Object.keys(P[id].hours).length);
+  const listIds = () => Object.keys(P).filter(id => (P[id].hours && Object.keys(P[id].hours).length) || P[id].programUrl);
   const isClosedDay = (id, ds) => (P[id].closed||[]).some(([a,b]) => ds >= a && ds <= (b||a));
   // A weekday holds either one window ["10:00","13:00"] or several [["10:00","13:00"],["15:00","18:00"]]
   const windows = v => !v ? [] : (Array.isArray(v[0]) ? v : [v]);
   const dayWindows = (p, w) => windows((p.hours||{})[String(w)]);
   const openOn = (id, ds) => { if (isClosedDay(id, ds)) return null; const ws = dayWindows(P[id], parse(ds).getUTCDay()); return ws.length ? ws : null; };
-  const windowsText = (ws, short) => ws.map(h => short ? h[0].replace(':00','')+'–'+h[1].replace(':00','') : h[0]+'–'+h[1]).join(short ? '\n' : ' und ');
+  const windowsText = (ws, short) => ws.map(h => short ? h[0].replace(':00','')+'–'+h[1].replace(':00','') : h[0]+'–'+h[1]).join(short ? '\n' : T(' und '));
   function currentWindow(id){ const now = berlinNow(); return (openOn(id, today)||[]).find(h => now >= h[0] && now < h[1]) || null; }
   function nextOpening(id){
     const now = berlinNow();
@@ -450,36 +529,40 @@ footer strong{color:var(--ink)}
   function renderOpen(){ renderPlaces('openplaces','open-section', id => !isPlay(id)); renderPlaces('playplaces','play-section', isPlay); }
   function renderPlaces(boxId, secId, pick){
     const box = document.getElementById(boxId); box.replaceChildren();
-    const all = openIds().filter(pick);
+    const all = listIds().filter(pick);
     const ids = openCatOk() ? all.filter(id => ageMatch(P[id]) && kiezMatchPlace(id)) : [];
     document.getElementById(secId).hidden = !all.length || !openCatOk();
-    if (!ids.length){ box.append(el('div',{class:'empty'},'Für diese Auswahl ist noch kein Ort eingetragen.')); return; }
+    if (!ids.length){ box.append(el('div',{class:'empty'},T('Für diese Auswahl ist noch kein Ort eingetragen.'))); return; }
     const todayWd = td.getUTCDay();
     const openNow = id => !!currentWindow(id);
     ids.sort((a,b) => (openNow(b) - openNow(a)) || (P[a].type||'').localeCompare(P[b].type||'') || P[a].name.localeCompare(P[b].name));
     for (const id of ids){
       const p = P[id], cur = currentWindow(id);
       let status;
-      if (isClosedDay(id, today)) status = el('span',{class:'status off'},'Heute geschlossen');
-      else if (cur) status = el('span',{class:'status on'},'Jetzt offen bis '+cur[1]);
+      const progOnly = !(p.hours && Object.keys(p.hours).length);
+      if (progOnly) status = el('span',{class:'status off'},T('Programm wechselt monatlich'));
+      else if (isClosedDay(id, today)) status = el('span',{class:'status off'},T('Heute geschlossen'));
+      else if (cur) status = el('span',{class:'status on'},T('Jetzt offen bis ')+cur[1]);
       else { const n = nextOpening(id);
-        status = el('span',{class:'status off'}, !n ? 'Öffnungszeiten prüfen' : n.i===0 ? 'Heute ab '+n.h[0] : n.i===1 ? 'Morgen ab '+n.h[0] : 'Wieder '+WD[parse(n.ds).getUTCDay()]+' ab '+n.h[0]); }
-      const grid = el('div',{class:'hours','aria-label':'Öffnungszeiten'},
+        status = el('span',{class:'status off'}, !n ? T('Öffnungszeiten prüfen') : n.i===0 ? T('Heute ab ')+n.h[0] : n.i===1 ? T('Morgen ab ')+n.h[0] : T('Wieder ')+WD[parse(n.ds).getUTCDay()]+T(' ab ')+n.h[0]); }
+      const grid = el('div',{class:'hours','aria-label':T('Öffnungszeiten')},
         WD_ORDER.map(w => { const ws = dayWindows(p, w);
-          return el('div',{class:'hd'+(ws.length?' has':'')+(w===todayWd?' now':'')}, el('b',null,WD[w]), ws.length? windowsText(ws, true) : 'zu'); }));
+          return el('div',{class:'hd'+(ws.length?' has':'')+(w===todayWd?' now':'')}, el('b',null,WD[w]), ws.length? windowsText(ws, true) : T('zu')); }));
       // Compact by default: name, type and status; tap to see hours and details
-      const todayTxt = isClosedDay(id, today) ? 'heute zu' : (openOn(id, today) ? 'heute '+windowsText(openOn(id, today)) : 'heute zu');
+      const todayTxt = progOnly ? '' : (isClosedDay(id, today) ? T('heute zu') : (openOn(id, today) ? T('heute ')+windowsText(openOn(id, today)) : T('heute zu')));
       box.append(el('details',{class:'op'},
         el('summary',{class:'op-top'},
           el('div',{class:'op-head'}, el('h3',null,p.name),
-            el('div',{class:'op-meta'}, status, el('span',{class:'addr'},(p.type ? p.type+' · ' : '')+todayTxt)))),
+            el('div',{class:'op-meta'}, status, el('span',{class:'addr'},TD(p.type||'')+(p.type && todayTxt ? ' · ' : '')+todayTxt)))),
         el('div',{class:'addr'},p.address),
         p.note? el('p',{style:'margin:0;color:var(--muted);font-size:14.5px'},p.note):null,
-        grid,
+        progOnly ? null : grid,
         p.hoursNote? el('p',{style:'margin:0;color:var(--muted);font-size:13px'},p.hoursNote):null,
-        el('div',{class:'tags'}, p.type? el('span',{class:'tag plain'},p.type):null, p.ageLabel? el('span',{class:'tag age-all'},p.ageLabel):null, el('span',{class:'tag plain'}, p.signup || 'ohne Anmeldung'), el('span',{class:'tag plain'}, p.cost || 'kostenlos')),
-        el('div',{class:'tags'}, p.ticketUrl ? el('a',{href:p.ticketUrl,target:'_blank',rel:'noopener',class:'ticket'},'Tickets ↗') : null,
-          el('a',{href:p.url,target:'_blank',rel:'noopener',style:'font-size:13px;align-self:center'},'Zur Seite der Einrichtung ↗'))));
+        el('div',{class:'tags'}, p.type? el('span',{class:'tag plain'},TD(p.type)):null, p.ageLabel? el('span',{class:'tag age-all'},TD(p.ageLabel)):null, progOnly ? null : el('span',{class:'tag plain'}, TD(p.signup || 'ohne Anmeldung')), el('span',{class:'tag plain'}, TD(p.cost || 'kostenlos'))),
+        el('div',{class:'tags'}, p.ticketUrl ? el('a',{href:p.ticketUrl,target:'_blank',rel:'noopener',class:'ticket'},T('Tickets ↗')) : null,
+          p.programUrl ? el('a',{href:p.programUrl,target:'_blank',rel:'noopener',class:'ticket'},T('Zum Monatsprogramm ↗')) : null,
+          p.programUrl ? null : el('a',{href:p.url,target:'_blank',rel:'noopener',style:'font-size:13px;align-self:center'}, T(p.linkLabel || 'Zur Seite der Einrichtung')+' ↗'),
+          p.eventsUrl && !p.programUrl ? el('a',{href:p.eventsUrl,target:'_blank',rel:'noopener',style:'font-size:13px;align-self:center'},T('Programm für Kinder ↗')) : null)));
     }
   }
 
@@ -491,35 +574,35 @@ footer strong{color:var(--ink)}
     const days = weekDates().filter(ds => byDay[ds] || openToday(ds).length);
     if (META.until && weeks[state.week][1] > META.until){
       const u = parse(META.until);
-      box.append(el('div',{class:'empty'},'Die Online-Kalender sind bis '+u.getUTCDate()+'. '+MON[u.getUTCMonth()]+' geladen. Spätere Termine kommen beim nächsten Abruf dazu.'));
+      box.append(el('div',{class:'empty'},T('Die Online-Kalender sind bis ')+dayLabel(META.until).date+T(' geladen. Spätere Termine kommen beim nächsten Abruf dazu.')));
     }
-    if (!days.length){ box.append(el('div',{class:'empty'},'Keine Termine für diese Auswahl. Probier einen anderen Kiez, Bereich, eine andere Altersgruppe oder die andere Woche.')); return; }
+    if (!days.length){ box.append(el('div',{class:'empty'},T('Keine Termine für diese Auswahl. Probier einen anderen Kiez, Bereich, eine andere Altersgruppe oder die andere Woche.'))); return; }
     for (const ds of days){
       const d = dayLabel(ds);
       const day = el('div',{class:'day'},
-        el('div',{class:'dayhead'}, el('span',{class:'dname'},d.name), el('span',{class:'ddate'},d.date), ds===today? el('span',{class:'today'},'heute'):null));
+        el('div',{class:'dayhead'}, el('span',{class:'dname'},d.name), el('span',{class:'ddate'},d.date), ds===today? el('span',{class:'today'},T('heute')):null));
       const op = openToday(ds);
-      if (op.length) day.append(el('div',{class:'openline'}, el('span',{class:'lab'},'Einfach hingehen:'),
+      if (op.length) day.append(el('div',{class:'openline'}, el('span',{class:'lab'},T('Einfach hingehen:')),
         op.slice(0,3).map((id,i) => el('span',null, el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))+(i<Math.min(op.length,3)-1?' ·':''))),
         op.length>3 ? el('button',{type:'button',class:'linkbtn more',onclick:(ev)=>{ const line=ev.target.parentNode; ev.target.remove();
-          op.slice(3).forEach(id=> line.append(el('span',null,'· ', el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))))); }}, '+ '+(op.length-3)+' weitere') : null));
+          op.slice(3).forEach(id=> line.append(el('span',null,'· ', el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(id)}, P[id].name), ' '+windowsText(openOn(id, ds))))); }}, '+ '+(op.length-3)+T(' weitere')) : null));
       for (const e of (byDay[ds]||[])){
         const pl = P[e.place] || {};
         day.append(el('article',{class:'ev'+(e.highlight?' star':'')},
-          el('div',{class:'time'}, e.start || 'ganztags', e.end? el('small',null,'bis '+e.end):null),
+          el('div',{class:'time'}, e.start || T('ganztags'), e.end? el('small',null,T('bis ')+e.end):null),
           el('div',{class:'body'},
             el('h3',null,e.title),
             el('div',{class:'place'}, el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(e.place)}, placeName(e.place)),
               e.venue && pl.name && !pl.name.toLowerCase().includes(e.venue.toLowerCase()) ? el('span',{class:'venue'},'· '+e.venue) : null),
             e.note? el('p',{class:'note'},e.note):null,
             el('div',{class:'tags'},
-              el('span',{class:'tag '+ageClass(e)}, e.ageLabel || ageLabel(e.ageMin, e.ageMax, e)),
-              e.cost? el('span',{class:'tag plain'}, e.cost):null,
-              e.signup? el('span',{class:'tag plain'}, e.signup):null,
-              e.check? el('span',{class:'tag warn'},'nicht in den Ferien'):null,
-              e.hint? el('span',{class:'tag warn'}, e.hint):null
+              el('span',{class:'tag '+ageClass(e)}, ageTxt(e)),
+              e.cost? el('span',{class:'tag plain'}, TD(e.cost)):null,
+              e.signup? el('span',{class:'tag plain'}, TD(e.signup)):null,
+              e.check? el('span',{class:'tag warn'},T('nicht in den Ferien')):null,
+              e.hint? el('span',{class:'tag warn'}, TD(e.hint)):null
             ),
-            el('a',{class:'src',href:e.url || pl.eventsUrl || pl.url || '#',target:'_blank',rel:'noopener'}, e.via ? 'Mehr bei '+e.via+' ↗' : 'Zur Seite der Einrichtung ↗')
+            el('a',{class:'src',href:e.url || pl.eventsUrl || pl.url || '#',target:'_blank',rel:'noopener'}, e.via ? T('Mehr bei ')+e.via+' ↗' : T('Zur Seite der Einrichtung ↗'))
           )
         ));
       }
@@ -567,7 +650,7 @@ footer strong{color:var(--ink)}
       .sort((a,b) => (counts[b]||0) - (counts[a]||0));
     ids.forEach((id,i)=>{
       const p = P[id], x=X(p.lng), y=Y(p.lat), r = id===state.place? 17:14, isOpen = pureOpen(id);
-      const g = s('g',{class:'pin',tabindex:0,role:'button','aria-label':p.name+', '+(counts[id]||0)+(isOpen?' offene Tage':' Termine')});
+      const g = s('g',{class:'pin',tabindex:0,role:'button','aria-label':p.name+', '+(counts[id]||0)+T(isOpen?' offene Tage':' Termine')});
       if (isOpen) g.append(s('rect',{class:'dot',x:x-r,y:y-r,width:2*r,height:2*r,rx:7,fill:'var(--mint)'}));
       else g.append(s('circle',{class:'dot',cx:x,cy:y,r,fill:pinColors[i%pinColors.length]}));
       g.append(s('text',{x,y:y+4,'text-anchor':'middle'}, String(counts[id]||0)));
@@ -580,8 +663,8 @@ footer strong{color:var(--ink)}
       const p = P[id], isOpen = pureOpen(id), hrs = WD_ORDER.filter(w=>(p.hours||{})[String(w)]).map(w=>WD[w]).join(', ');
       lg.append(el('button',{type:'button',onclick:()=>pickPlace(id)},
         el('span',{class:'n'+(isOpen?' sq':''),style:'background:'+(isOpen?'var(--mint)':pinColors[i%pinColors.length])}, String(counts[id]||0)),
-        el('span',null, el('span',{class:'lname'},p.name), el('span',{class:'laddr'}, (hrs? 'Offen '+hrs+' · ' : '')+p.address)),
-        el('span',{class:'lcount'},'zeigen →')));
+        el('span',null, el('span',{class:'lname'},p.name), el('span',{class:'laddr'}, (hrs? T('Offen ')+hrs+' · ' : '')+p.address)),
+        el('span',{class:'lcount'},T('zeigen →'))));
     });
   }
 
@@ -595,7 +678,7 @@ footer strong{color:var(--ink)}
     // Pills in the nav bar show the current choice and take its colour
     for (const [pill, key] of [['f-age','age'],['f-kiez','kiez'],['f-cat','cat']]){
       const chip = document.querySelector('#'+pill+' .chip[data-'+key+'="'+state[key]+'"]');
-      document.getElementById(pill+'-v').textContent = chip ? chip.dataset.label : '';
+      document.getElementById(pill+'-v').textContent = chip ? T(chip.dataset.label) : '';
       const d = document.getElementById(pill); d.classList.toggle('set', state[key]!=='all');
       d.style.setProperty('--setc', (chip && chip.dataset.c) || 'var(--sun)');
     }
@@ -605,7 +688,10 @@ footer strong{color:var(--ink)}
     document.getElementById('view-map').hidden = state.view!=='map';
     const fn = document.getElementById('filternote');
     fn.hidden = !state.place || state.view!=='list';
-    if (state.place) document.getElementById('filternote-text').textContent = 'Nur: '+placeName(state.place);
+    if (state.place) document.getElementById('filternote-text').textContent = T('Nur: ')+placeName(state.place);
+    if (META.updated) document.getElementById('stand').textContent = T('Aktualisiert am ')+dayLabel(META.updated).date.replace(/\.$/,'')+'.';
+    if (META.names) document.getElementById('sources').textContent = T('Dabei: ') + META.names.join(', ')
+      + (META.extra ? T(' sowie ')+META.extra+T(' weitere Orte aus dem Veranstaltungskalender von berlinmitkind.de (HIMBEER).') : '.');
     renderHighlights(); renderOpen(); renderList(); renderMap();
     document.getElementById('hl').scrollLeft = 0; requestAnimationFrame(hlHints);
   }
@@ -632,6 +718,8 @@ footer strong{color:var(--ink)}
   document.getElementById('hl').addEventListener('scroll', ()=>requestAnimationFrame(hlHints), {passive:true});
   addEventListener('resize', hlHints);
 
+  document.getElementById('lang').addEventListener('click',()=>{ LANG = LANG==='en' ? 'de' : 'en'; try{ localStorage.setItem('playces-lang', LANG); }catch(e){} applyLang(); if (Object.keys(P).length) render(); });
+  applyLang();
   document.getElementById('wk-this').addEventListener('click',()=>{state.week='this';render();});
   document.getElementById('wk-next').addEventListener('click',()=>{state.week='next';render();});
   const closePills = except => document.querySelectorAll('.fpill[open]').forEach(d => { if (d!==except) d.open = false; });
@@ -663,18 +751,14 @@ footer strong{color:var(--ink)}
     const slot = e => e.place+'|'+e.date+'|'+(e.start||'');
     const taken = new Set(mine.map(key)), slots = new Set(mine.filter(e => e.fromPlan).map(slot));
     EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e)) && !slots.has(slot(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date) && !((e.ageMin||0) >= 72) && !/pilates|rückbildung|beckenboden/i.test(e.title||''));
-    if (auto.updated){ const u = parse(auto.updated); document.getElementById('stand').textContent = 'Aktualisiert am '+u.getUTCDate()+'. '+MON[u.getUTCMonth()].replace(/\.$/,'')+'.'; }
-    const names = Object.values(manual.places || {}).map(p=>p.name);
-    const extra = Object.keys(auto.places || {}).length;
-    document.getElementById('sources').textContent = 'Dabei: ' + names.join(', ')
-      + (extra ? ' sowie '+extra+' weitere Orte aus dem Veranstaltungskalender von berlinmitkind.de (HIMBEER).' : '.');
+    META.names = Object.values(manual.places || {}).map(p=>p.name); META.extra = Object.keys(auto.places || {}).length;
     const sUrl = (manual.settings||{}).suggestUrl;
     if (sUrl && /^https:\/\/(forms\.gle|docs\.google\.com)\//.test(sUrl)){ const a = document.getElementById('suggest'); a.href = sUrl; a.hidden = false; }
     document.getElementById('loading').hidden = true;
     document.getElementById('app').hidden = false;
     render();
   }).catch(err=>{
-    document.getElementById('loading').textContent = 'Die Termine konnten nicht geladen werden. Bitte die Seite neu laden. ('+err.message+')';
+    document.getElementById('loading').textContent = T('Die Termine konnten nicht geladen werden. Bitte die Seite neu laden. (')+err.message+')';
   });
 })();
 </script>

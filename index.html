@@ -297,7 +297,7 @@ h2{font-size:24px}
 .vbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vbtn:hover{color:var(--ink)}
 .vbtn[aria-selected="true"]{background:var(--ink);color:#fff}
-@media (min-width:1240px){.topbar{justify-content:space-between}}
+
 /* Map mode: the map takes the place of all lists */
 body.mapmode #hl-section, body.mapmode #open-section, body.mapmode #play-section, body.mapmode .kinds{display:none!important}
 body.mapmode #all-title{display:none}
@@ -354,9 +354,15 @@ footer{gap:12px;padding-top:24px}
 .pin .dot{transition:transform .2s;transform-box:fill-box;transform-origin:center}
 .pin.hot .dot,.pin.sel .dot{transform:scale(1.25)}
 @media (min-width:1100px){
-  .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);column-gap:56px;row-gap:64px;align-items:start}
-  .wrap > *{grid-column:1}
-  .wrap > .mapside{grid-column:2;grid-row:1 / span 12;position:sticky;top:calc(var(--topbar-h,76px) + 24px)}
+  .wrap{max-width:1360px;display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,46%);column-gap:56px;row-gap:64px;align-items:start}
+  /* the sections of #app become grid items, so the highlights can span both columns */
+  #app:not([hidden]){display:contents!important}
+  .wrap > *, #app > *{grid-column:1}
+  .wrap > header, #loading, #hl-section{grid-column:1 / -1}
+  #hl-section{grid-row:2}
+  #open-section{grid-row:3} #play-section{grid-row:4} #all-section{grid-row:5}
+  .wrap > .mapside{grid-column:2;grid-row:3 / span 6;align-self:start;position:sticky;top:calc(var(--topbar-h,76px) + 24px)}
+  #hl-section .hl-row{grid-auto-columns:calc(31% - 8px)}
   #view-map{display:block!important}
   .mapcard svg{max-height:calc(100vh - var(--topbar-h,76px) - 170px)}
   .mapside .legend{display:none}
@@ -371,11 +377,18 @@ footer{gap:12px;padding-top:24px}
 .opwarn{font-size:13.5px;font-weight:600;color:#8A3A12;background:var(--vanille);border-radius:8px;padding:6px 10px;margin-top:4px;line-height:1.4}
 .opwarn::before{content:"!";display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--pfirsich);color:var(--ink);font-weight:800;font-size:12px;margin-right:7px;vertical-align:1px}
 .op .tags > a{margin-right:16px}
+
+/* Nav content starts on the same line as the page title */
+.topbar{display:block;padding-left:0;padding-right:0}
+.topinner{max-width:752px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px}
+@media (min-width:1100px){.topinner{max-width:1360px}}
+@media (min-width:1240px){.topinner{flex-wrap:nowrap;justify-content:flex-start;gap:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar" id="topbar">
+<div class="topinner">
   <a class="logo" href="./"><img src="logo_playces.svg" alt="Playces" width="135" height="31"></a>
   <div class="filters" role="toolbar" aria-label="Filter" data-ta="Filter">
     <div class="seg" role="group" aria-label="Woche wählen" data-ta="Woche wählen">
@@ -414,6 +427,7 @@ footer{gap:12px;padding-top:24px}
     <button class="vbtn" role="tab" id="tab-list" aria-selected="true" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span data-t="Liste">Liste</span></button>
     <button class="vbtn" role="tab" id="tab-map" aria-selected="false" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z M5.5 2v10.5 M10.5 3.5V14"/></svg><span data-t="Karte">Karte</span></button>
   </div>
+</div>
 </header>
 
 <div class="wrap">

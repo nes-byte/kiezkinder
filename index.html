@@ -975,6 +975,9 @@ footer{gap:12px;padding-top:24px}
   function hlHints(){
     const row = document.getElementById('hl'), cards = [...row.querySelectorAll('.hl')];
     const max = row.scrollWidth - row.clientWidth, more = max > 4;
+    // With only a few cards, the heading row (title + count + arrows) ends where the last card ends
+    const head = document.querySelector('#hl-section .sectionhead'), last = cards[cards.length-1];
+    head.style.maxWidth = (!more && last) ? (last.offsetLeft - row.offsetLeft + last.offsetWidth + 2)+'px' : '';
     document.getElementById('hl-arrows').hidden = !more;
     document.getElementById('hl-prev').disabled = row.scrollLeft <= 4;
     document.getElementById('hl-next').disabled = row.scrollLeft >= max - 4;

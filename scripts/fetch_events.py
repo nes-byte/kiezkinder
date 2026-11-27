@@ -598,7 +598,9 @@ def main():
         print(f"berlinmitkind.de fehlgeschlagen: {e}", file=sys.stderr)
         problems.append(f"berlinmitkind.de: {e}")
         failed.add("berlinmitkind.de")
-    for name, fn in (("Bibliotheken", fetch_libraries), ("KREATIVHAUS", fetch_kreativhaus),
+    # Bibliotheken (berlin.de) sind abgeschaltet: GitHub wird dort gesperrt, und die Listen ohne Detailseiten
+    # mischen alle Bibliotheken samt Erwachsenen-Angeboten. Die festen Kinder-Termine stehen als Wochenplan in manual.json.
+    for name, fn in (("KREATIVHAUS", fetch_kreativhaus),
                      ("Familienzentrum Weißensee", fetch_weissensee), ("Humboldt Forum", fetch_humboldt)):
         try:
             got = fn(today, stop)

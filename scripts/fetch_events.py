@@ -103,13 +103,22 @@ def get(url):
         print(f"  robots.txt verbietet: {url}")
         return None
     host = urlparse(url).netloc
-    wait = _last_hit.get(host, 0) + float(delay) - time.time()
-    if wait > 0:
-        time.sleep(wait)
-    _last_hit[host] = time.time()
-    r = session.get(url, timeout=30)
-    r.raise_for_status()
-    return r.text
+    # berlin.de antwortet bei zu vielen Abrufen mit 429; dort deutlich langsamer abfragen
+    delay = max(float(delay), 5.0 if host.endswith("berlin.de") else 0)
+    for attempt in range(2):
+        wait = _last_hit.get(host, 0) + delay - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last_hit[host] = time.time()
+        r = session.get(url, timeout=30)
+        if r.status_code == 429 and attempt == 0:
+            ra = r.headers.get("Retry-After", "")
+            pause = min(int(ra), 120) if ra.isdigit() else 60
+            print(f"  Zu viele Anfragen, warte {pause} s")
+            time.sleep(pause)
+            continue
+        r.raise_for_status()
+        return r.text
 
 
 # ---------- Alter, Anmeldung, Kosten aus Freitext ----------
@@ -194,6 +203,7 @@ def fetch_libraries(start, stop):
     events = []
     for ort, (cal, kat, place) in LIBRARIES.items():
         print(f"Bibliothek {place} ({ort})")
+        seen = set()
         for ls in range(0, 300, 10):
             url = (f"https://www.berlin.de/land/kalender/index.php?suchmaske&c={cal}"
                    f"&date_start={start:%d.%m.%Y}&date_stop={stop:%d.%m.%Y}"
@@ -203,7 +213,11 @@ def fetch_libraries(start, stop):
                 break
             soup = BeautifulSoup(html, "html.parser")
             links = soup.select('h3 a[href*="detail="]')
-            for a in links:
+            fresh = [a for a in links if re.sub(r"&ls=\d+", "", a["href"]) not in seen]
+            if not fresh:
+                break  # Seite wiederholt sich, also Ende der Liste
+            seen.update(re.sub(r"&ls=\d+", "", a["href"]) for a in fresh)
+            for a in fresh:
                 item = a.find_parent("li") or a.parent.parent
                 text = " ".join(item.get_text(" ").split())
                 m = re.search(r"Termin:\s*(\d{2})\.(\d{2})\.(\d{4})\s*(\d{1,2}:\d{2})?(?:\s*-\s*(\d{1,2}:\d{2}))?", text)
@@ -491,8 +505,18 @@ def fetch_weissensee(start, stop):
     return events
 
 
+def source_of(e):
+    p = e.get("place", "")
+    if e.get("via") == "berlinmitkind.de" or p.startswith("bmk-"):
+        return "berlinmitkind.de"
+    if p in {v[2] for v in LIBRARIES.values()}:
+        return "Bibliotheken"
+    return {"kh": "KREATIVHAUS", "fzw": "Familienzentrum Weißensee"}.get(p, "")
+
+
 def main():
     today = dt.date.today()
+    failed = set()
     stop = today + dt.timedelta(days=DAYS_AHEAD)
     found, problems, places = [], [], {}
     try:
@@ -504,6 +528,7 @@ def main():
     except Exception as e:
         print(f"berlinmitkind.de fehlgeschlagen: {e}", file=sys.stderr)
         problems.append(f"berlinmitkind.de: {e}")
+        failed.add("berlinmitkind.de")
     for name, fn in (("Bibliotheken", fetch_libraries), ("KREATIVHAUS", fetch_kreativhaus),
                      ("Familienzentrum Weißensee", fetch_weissensee)):
         try:
@@ -515,6 +540,18 @@ def main():
         except Exception as e:  # eine kaputte Quelle soll die andere nicht blockieren
             print(f"{name} fehlgeschlagen: {e}", file=sys.stderr)
             problems.append(f"{name}: {e}")
+            failed.add(name)
+
+    # Fällt eine Quelle aus, bleiben ihre bisherigen (noch kommenden) Termine stehen
+    if failed and OUT.exists():
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        keep_old = [e for e in old.get("events", []) if source_of(e) in failed and e.get("date", "") >= today.isoformat()]
+        if keep_old:
+            print(f"Behalte {len(keep_old)} alte Termine von: {', '.join(sorted(failed))}")
+            found += keep_old
+            for pid, p in (old.get("places") or {}).items():
+                if any(e["place"] == pid for e in keep_old):
+                    places.setdefault(pid, p)
 
     # Bei Totalausfall die alte Datei behalten
     if not found:

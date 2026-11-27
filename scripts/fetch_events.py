@@ -104,16 +104,17 @@ def get(url):
         return None
     host = urlparse(url).netloc
     # berlin.de antwortet bei zu vielen Abrufen mit 429; dort deutlich langsamer abfragen
-    delay = max(float(delay), 5.0 if host.endswith("berlin.de") else 0)
-    for attempt in range(2):
+    delay = max(float(delay), 8.0 if host.endswith("berlin.de") else 0)
+    for attempt in range(4):
         wait = _last_hit.get(host, 0) + delay - time.time()
         if wait > 0:
             time.sleep(wait)
         _last_hit[host] = time.time()
         r = session.get(url, timeout=30)
-        if r.status_code == 429 and attempt == 0:
+        if r.status_code == 429 and attempt < 3:
             ra = r.headers.get("Retry-After", "")
-            pause = min(int(ra), 120) if ra.isdigit() else 60
+            # mindestens 45 s Pause, bei jedem weiteren Versuch länger
+            pause = max(min(int(ra), 180) if ra.isdigit() else 0, 45 * (attempt + 1))
             print(f"  Zu viele Anfragen, warte {pause} s")
             time.sleep(pause)
             continue

@@ -430,6 +430,14 @@ body{position:relative}
 .bgdoodles img{position:absolute;height:auto;opacity:.22}
 .wrap{position:relative;z-index:1}
 @media (max-width:899px){.bgdoodles img{opacity:.16}}
+
+/* Kind of event (e.g. Bilderbuchkino) */
+.hlkind{display:inline-block;vertical-align:middle;margin-left:10px;font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.75);border-radius:999px;padding:3px 10px;line-height:1.3;transform:translateY(-2px)}
+.ev .tags .tag.kind{color:var(--ink);font-weight:700}
+/* Headline roughly midway between nav bar and highlights */
+.wrap{padding-top:112px}
+.wrap > header + #loading, #hl-section{margin-top:40px}
+@media (max-width:640px){ .wrap{padding-top:64px} .wrap > header + #loading, #hl-section{margin-top:16px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -618,7 +626,7 @@ body{position:relative}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -786,8 +794,8 @@ body{position:relative}
       const d = dayLabel(e.date);
       box.append(el('a',{class:'hl',style:'background:'+HL_COLORS[i % HL_COLORS.length],href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
         el('span',{class:'when'}, d.name+', '+d.date),
-        el('h3',null,e.title),
-        el('span',{class:'where'}, placeName(e.place)),
+        el('h3',null,e.title, e.kind ? el('span',{class:'hlkind'}, TD(e.kind)) : null),
+        el('span',{class:'where'}, e.placeLabel || placeName(e.place)),
         times.length ? el('div',{class:'hltimes'}, times.map(t => el('span',{class:'hltime'}, t))) : null,
         el('div',{class:'tags'}, el('span',{class:'tag plain'}, ageTxt(e)), e.cost==='kostenlos'? el('span',{class:'tag plain'},T('kostenlos')):null)
       ));
@@ -880,10 +888,11 @@ body{position:relative}
           el('div',{class:'time'}, e.start || T('ganztags'), e.end? el('small',null,T('bis ')+e.end):null),
           el('div',{class:'body'},
             el('h3',null, el('a',{class:'evlink',href:e.url || pl.eventsUrl || pl.url || '#',target:'_blank',rel:'noopener'}, e.title, el('span',{class:'arr','aria-hidden':'true'},' ↗'))),
-            el('div',{class:'place'}, kdot(e.place), el('button',{type:'button',class:'linkbtn',onclick:()=>showPlace(e.place)}, placeName(e.place)),
+            el('div',{class:'place'}, kdot(e.place), el('button',{type:'button',class:'linkbtn',onclick:()=>showPlace(e.place)}, e.placeLabel || placeName(e.place)),
               e.venue && pl.name && !pl.name.toLowerCase().includes(e.venue.toLowerCase()) ? el('span',{class:'venue'},'· '+e.venue) : null),
             e.note? el('p',{class:'note'},e.note):null,
             el('div',{class:'tags'},
+              e.kind ? el('span',{class:'tag kind'}, TD(e.kind)) : null,
               el('span',{class:'tag '+ageClass(e)}, ageTxt(e)),
               e.cost? el('span',{class:'tag plain'}, TD(e.cost)):null,
               e.signup? el('span',{class:'tag plain'}, TD(e.signup)):null,

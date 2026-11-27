@@ -82,7 +82,9 @@
    "signup": "ohne Anmeldung",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/drop-in/bunte-palaeste-36632/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Offenes Angebot",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-11-29",
@@ -458,7 +460,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/drop-in/elternzeitkultur-29736/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Offenes Angebot",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-03",
@@ -647,7 +651,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/pudel-schweine-oder-katzen-31774/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-05",
@@ -664,7 +670,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/disco-sohn-und-demo-was-134443/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-05",
@@ -681,7 +689,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/mit-hund-katz-ratte-auf-der-matte-2-43466/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-06",
@@ -698,7 +708,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/heldinnen-%d0%b3%d0%b5%d1%80%d0%be%d1%97-%d1%96-%d0%b3%d0%b5%d1%80%d0%be%d0%b9%d0%ba%d0%b8-42253/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-06",
@@ -715,7 +727,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/farben-fuer-alle-%d0%ba%d0%be%d0%bb%d1%8c%d0%be%d1%80%d0%b8-%d0%b4%d0%bb%d1%8f-%d0%b2%d1%81%d1%96%d1%85-42351/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-06",
@@ -748,7 +762,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/lesung/ida-sammelt-du-auch-%d1%96%d0%b4%d0%b0-%d0%ba%d0%be%d0%bb%d0%b5%d0%ba%d1%86%d1%96%d0%be%d0%bd%d1%83%d1%94-%d0%b0-%d1%82%d0%b8-42300/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Bilderbuchkino",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-07",
@@ -1279,7 +1295,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/film-video/gegrillter-fisch-und-susskartoffeln-126145/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Kurzfilme",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-12",
@@ -1296,7 +1314,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/film-video/gegrillter-fisch-und-susskartoffeln-126145/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Kurzfilme",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-13",
@@ -1329,7 +1349,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/film-video/muscheln-muell-mangroven-126077/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Kurzfilme",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-13",
@@ -1362,7 +1384,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/film-video/muscheln-muell-mangroven-126077/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Kurzfilme",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-14",
@@ -1690,7 +1714,9 @@
    "signup": "Ticket nötig",
    "highlight": false,
    "url": "https://www.humboldtforum.org/de/programm/termin/drop-in/elternzeitkultur-29736/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Offenes Angebot",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-17",
@@ -1815,7 +1841,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-19",
@@ -1832,7 +1860,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-19",
@@ -1849,7 +1879,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-20",
@@ -1866,7 +1898,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-20",
@@ -1883,7 +1917,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-20",
@@ -1900,7 +1936,9 @@
    "signup": "Ticket nötig",
    "highlight": true,
    "url": "https://www.humboldtforum.org/de/programm/termin/schauspiel/mit-fremden-federn-schmuecken-33571/",
-   "source": "auto"
+   "source": "auto",
+   "kind": "Theater",
+   "placeLabel": "Humboldt Forum"
   },
   {
    "date": "2026-12-21",

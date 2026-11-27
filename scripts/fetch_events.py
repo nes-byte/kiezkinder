@@ -517,6 +517,8 @@ def fetch_weissensee(start, stop):
 HUFO_API = "https://www.humboldtforum.org/wp-json/humboldt/v1/event/items?&lang=de&targetgroup[]=454"
 HUFO_GENRES = re.compile(r"Lesung|Schauspiel|Film|Drop-In|Konzert|Workshop", re.I)
 HUFO_ALWAYS = re.compile(r"Bunte Paläste|Elternzeit|Bilderbuchkino", re.I)
+HUFO_KIND = [(r"Lesung", "Lesung"), (r"Schauspiel", "Theater"), (r"Film", "Kurzfilme"), (r"Konzert", "Konzert"),
+             (r"Workshop", "Workshop"), (r"Drop-In", "Offenes Angebot")]
 
 
 def fetch_humboldt(start, stop):
@@ -527,6 +529,12 @@ def fetch_humboldt(start, stop):
     if not html:
         return []
     data = json.loads(html)
+    # Event series (e.g. "Bilderbuchkino") list their single events by id: remember which series an event belongs to
+    series = {}
+    for e in data.get("events", []):
+        if e.get("type") == "event-sequence":
+            for pid in (e.get("acf") or {}).get("events") or []:
+                series[pid] = " ".join((e.get("title") or "").split())
     events = []
     for e in data.get("events", []):
         if e.get("type") != "event":
@@ -551,6 +559,7 @@ def fetch_humboldt(start, stop):
         if "Elternzeit" in title and lo is None:
             lo, hi = 0, 12
         place = (e.get("place_details") or {}).get("place") or ""
+        kind = series.get(e.get("postId")) or next((v for k, v in HUFO_KIND if re.search(k, genres, re.I)), "")
         for t in acf.get("times") or []:
             if (t.get("status") or "").upper() == "CANCELED":
                 continue
@@ -563,7 +572,7 @@ def fetch_humboldt(start, stop):
             info = t.get("info") or (acf.get("planning") or {}).get("price") or ""
             events.append({
                 "date": d.isoformat(), "start": m.group(4), "end": t.get("end") or "",
-                "title": title, "place": "hufo",
+                "title": title, "place": "hufo", "placeLabel": "Humboldt Forum", "kind": kind,
                 "venue": place if place and place != "Humboldt Forum" else "",
                 "ageMin": lo, "ageMax": hi, "ageLabel": age_label(lo, hi),
                 "note": sub, "cost": "kostenlos" if re.search(r"kostenfrei|^0 EUR$", info) else info.strip(),

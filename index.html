@@ -288,6 +288,18 @@ h2{font-size:24px}
 .ev .tags .tag[class*="age-"]{font-weight:600}
 .ev .src{font-size:12.5px;color:var(--muted)}
 .openline{font-size:13px;padding:8px 12px}
+
+/* View switch (list / map) at the right end of the nav bar */
+.viewsw{display:inline-flex;gap:2px;background:var(--creme);border-radius:999px;padding:3px}
+.vbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted);transition:background-color .15s,color .15s}
+.vbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vbtn:hover{color:var(--ink)}
+.vbtn[aria-selected="true"]{background:var(--ink);color:#fff}
+@media (min-width:1000px){.topbar{justify-content:space-between}}
+/* Map mode: the map takes the place of all lists */
+body.mapmode #hl-section, body.mapmode #open-section, body.mapmode #play-section, body.mapmode .kinds{display:none!important}
+body.mapmode #all-title{display:none}
+body.mapmode .mapcard svg{max-height:calc(100vh - 220px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -327,6 +339,10 @@ h2{font-size:24px}
     <button class="chip fchip" type="button" id="free" aria-pressed="false" data-t="Ohne Anmeldung">Ohne Anmeldung</button>
     <button class="chip langbtn" type="button" id="lang" aria-label="Sprache wechseln / switch language">EN</button>
   </div>
+  <div class="viewsw" role="tablist" aria-label="Ansicht" data-ta="Ansicht">
+    <button class="vbtn" role="tab" id="tab-list" aria-selected="true" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span data-t="Liste">Liste</span></button>
+    <button class="vbtn" role="tab" id="tab-map" aria-selected="false" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z M5.5 2v10.5 M10.5 3.5V14"/></svg><span data-t="Karte">Karte</span></button>
+  </div>
 </header>
 
 <div class="wrap">
@@ -339,7 +355,7 @@ h2{font-size:24px}
   <div id="loading" class="loading" data-t="Termine werden geladen …">Termine werden geladen …</div>
 
   <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
-    <section aria-labelledby="hl-title">
+    <section aria-labelledby="hl-title" id="hl-section">
       <div class="sectionhead"><h2 id="hl-title" data-t="Highlights">Highlights</h2>
         <div class="hlnav"><span class="count" id="hl-count"></span>
           <span id="hl-arrows" hidden style="display:flex;gap:8px"><button type="button" id="hl-prev" aria-label="Vorherige Tipps" data-ta="Vorherige Tipps">‹</button><button type="button" id="hl-next" aria-label="Weitere Tipps" data-ta="Weitere Tipps">›</button></span></div></div>
@@ -357,13 +373,9 @@ h2{font-size:24px}
       <div id="playplaces" class="openlist"></div>
     </section>
 
-    <section aria-labelledby="all-title" style="display:flex;flex-direction:column;gap:14px">
+    <section aria-labelledby="all-title" id="all-section" style="display:flex;flex-direction:column;gap:14px">
       <div class="sectionhead">
         <h2 id="all-title" data-t="Alle Termine">Alle Termine</h2>
-        <div class="tabs" role="tablist">
-          <button class="tab" role="tab" id="tab-list" aria-selected="true" type="button" data-t="Liste">Liste</button>
-          <button class="tab" role="tab" id="tab-map" aria-selected="false" type="button" data-t="Karte">Karte</button>
-        </div>
       </div>
       <p class="kinds" aria-hidden="true"><span><i style="background:var(--himmel)"></i><span data-t="Bibliothek">Bibliothek</span></span><span><i style="background:var(--pfirsich)"></i><span data-t="Familienzentrum">Familienzentrum</span></span><span><i style="background:var(--salbei)"></i><span data-t="Café & Spielort">Café &amp; Spielort</span></span><span><i style="background:var(--rosa)"></i><span data-t="Kurse & Museen">Kurse &amp; Museen</span></span><span><i style="background:var(--vanille)"></i><span data-t="Weitere Orte">Weitere Orte</span></span></p>
       <div id="filternote" hidden class="filternote"><span id="filternote-text"></span><button type="button" id="clearplace" data-t="Alle Orte zeigen">Alle Orte zeigen</button></div>
@@ -457,7 +469,7 @@ h2{font-size:24px}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -786,6 +798,7 @@ h2{font-size:24px}
     }
     document.getElementById('tab-list').setAttribute('aria-selected', state.view==='list');
     document.getElementById('tab-map').setAttribute('aria-selected', state.view==='map');
+    document.body.classList.toggle('mapmode', state.view==='map');
     document.getElementById('view-list').hidden = state.view!=='list';
     document.getElementById('view-map').hidden = state.view!=='map';
     const fn = document.getElementById('filternote');
@@ -837,8 +850,9 @@ h2{font-size:24px}
   const syncTop = () => document.documentElement.style.setProperty('--topbar-h', innerWidth>=760 ? document.getElementById('topbar').offsetHeight+'px' : '0px');
   addEventListener('resize', syncTop); syncTop();
   document.getElementById('free').addEventListener('click',()=>{ state.free=!state.free; remember(); render(); });
-  document.getElementById('tab-list').addEventListener('click',()=>{state.view='list';render();});
-  document.getElementById('tab-map').addEventListener('click',()=>{state.view='map';render();});
+  const toView = v => { if (state.view===v) return; state.view=v; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('tab-list').addEventListener('click',()=>toView('list'));
+  document.getElementById('tab-map').addEventListener('click',()=>toView('map'));
   document.getElementById('clearplace').addEventListener('click',()=>{state.place=null;render();});
 
   Promise.all([loadJSON('manual.json'), loadJSON('events.json').catch(()=>({events:[]}))]).then(([manual, auto])=>{

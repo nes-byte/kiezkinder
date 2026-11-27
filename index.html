@@ -10,12 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: one narrow column like a fridge note: week switch + filter chips, highlights, open places, then list or hand-drawn kiez map.
-   Look of the very first version: lilac paper, white cards with a plum outline and offset shadow, playful chips. Light only. */
+/* Layout: one narrow column like a fridge note: nav bar with all filters, highlights, open places, then the week as a list (or a hand-drawn kiez map).
+   Look: white paper, the six styleguide colours used on purpose (one colour per kind of place, age as a coloured dot), thin lines instead of boxes. Light only. */
 :root{
-  --bg:#F4EFFC; --surface:#FFFFFF; --ink:#2B1E3F; --muted:#6E6283; --line:#E2D8F2; --edge:#D5C8EC; --accent:#6B3FD4;
-  --sun:#FFD84D; --mint:#9BE7C4; --rose:#FFB3C7; --sky:#A9D4FF; --peach:#FFC9A8; --lilac:#D9C8FF; --teal:#9FDCE0; --pink:#FFB3C7; --chip-ink:#2B1E3F;
-  --map-land:#EAE1F8; --map-street:#FFFFFF; --map-park:#CDEFD9; --map-water:#C9DDF7;
+  /* Styleguide: Pfirsich, Vanille, Himmel, Creme, Rosa, Salbei on white; text in warm near-black */
+  --pfirsich:#FFB592; --vanille:#FFEFCA; --himmel:#C3E1FF; --creme:#FAF7F1; --rosa:#F8D4E5; --salbei:#B2CEAF;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#2A2522; --muted:#6F6862; --line:#EDE7DD; --edge:#DDD5C8; --accent:#2A2522; --link:#2D69A6;
+  --sun:var(--vanille); --mint:var(--salbei); --rose:var(--rosa); --sky:var(--himmel); --peach:var(--pfirsich); --lilac:var(--creme); --teal:var(--salbei); --pink:var(--rosa); --chip-ink:#2A2522;
+  --map-land:#F4F0E9; --map-street:#FFFFFF; --map-park:#DCE9D9; --map-water:#C3E1FF;
   --f-display:"Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:18px; color-scheme:light;
@@ -49,7 +51,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 .panel{position:absolute;top:calc(100% + 10px);left:0;z-index:40;background:var(--surface);border:1px solid var(--edge);border-radius:16px;box-shadow:0 8px 24px rgba(43,30,63,.12);
   padding:12px;display:flex;flex-wrap:wrap;gap:8px;width:max-content;max-width:min(380px,calc(100vw - 32px));transform-origin:top left;animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}
-a{color:var(--accent)}
+a{color:var(--link)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -104,8 +106,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.1;m
 .hldots span.on{background:var(--ink)}
 .hl{scroll-snap-align:start;background:var(--sun);color:var(--chip-ink);border:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:none;min-width:0;text-decoration:none;transition:transform .15s}
 .hl:hover{transform:translateY(-2px) rotate(-.5deg)}
-.hl:nth-child(3n+2){background:var(--rose)}
-.hl:nth-child(3n+3){background:var(--mint)}
 .hl .when{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .hl h3{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.15;margin:0;text-wrap:balance}
 .hl .where{font-size:14px}
@@ -191,6 +191,69 @@ details.op[open] .op-top::after{transform:rotate(-135deg);margin:4px 4px 0 0}
 footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:8px}
 footer p{margin:0}
 footer strong{color:var(--ink)}
+
+/* ---------- Week plan look: rows with thin lines instead of a stack of cards ---------- */
+.squiggle path{stroke:var(--pfirsich)}
+.dayhead{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:2px}
+.dayhead .today{background:var(--pfirsich);color:var(--ink)}
+.day{gap:0}
+.ev{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;grid-template-columns:64px 1fr;gap:14px}
+.ev .time{font-family:var(--f-display);font-size:19px;line-height:1.1}
+.ev .time small{font-family:var(--f-body);font-size:13px}
+.ev.star{box-shadow:none;border-color:var(--line)}
+.ev.star h3::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pfirsich);margin-left:8px;vertical-align:2px}
+.linkbtn{color:var(--ink);text-decoration-color:var(--edge)}
+.linkbtn:hover{text-decoration-color:var(--ink)}
+.kdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(42,37,34,.12)}
+.ev .place .kdot{margin-right:2px}
+/* tags become a quiet line of text; the age gets a coloured dot */
+.tags{gap:2px 0}
+.tag,.tag.plain,.tag.warn,.tag[class*="age-"]{background:none;border:0;padding:0;border-radius:0;font-weight:600;font-size:13.5px;color:var(--muted)}
+.tag + .tag::before{content:"·";margin:0 7px;color:var(--edge)}
+.tag[class*="age-"]{color:var(--ink)}
+.tag[class*="age-"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:inset 0 0 0 1px rgba(42,37,34,.12)}
+.tag.age-baby::before{background:var(--salbei)} .tag.age-klein::before{background:var(--vanille)} .tag.age-kita::before{background:var(--rosa)} .tag.age-gross::before{background:var(--himmel)} .tag.age-all::before{background:var(--creme)}
+.tag.warn{color:#B4501E}
+.openline{background:var(--creme);border:0;border-radius:10px;margin:10px 0 4px}
+.filternote{background:var(--himmel);border:0}
+.filternote button{background:var(--ink);color:#fff}
+/* open places: rows, the colour dot shows the kind of place */
+.openlist{gap:0;border-top:1px solid var(--line)}
+.op{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;background:none}
+.op[open]{background:var(--creme);padding:14px 12px;border-radius:12px;border-bottom-color:transparent;margin:6px 0}
+.op h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.op-top::after{border-width:0 2px 2px 0;border-color:var(--muted)}
+.status{padding:0;background:none!important;font-size:13.5px}
+.status.on{color:#2E7266}
+.status.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5AAA9C;margin-right:6px;vertical-align:1px}
+.status.off{color:var(--muted)}
+.hd{background:var(--bg);border-radius:8px}
+.hd.has{background:var(--creme)}
+.op[open] .hd{background:#fff} .op[open] .hd.has{background:var(--vanille)}
+.hd.now{outline:1.5px solid var(--ink)}
+.ticket{border:0;background:var(--vanille)}
+/* highlight cards keep their colour (by kind of place), but flatter */
+.hl{border-radius:14px}
+.hl .tag[class*="age-"]::before{box-shadow:inset 0 0 0 1px rgba(42,37,34,.25)}
+.hl .tags .tag{color:var(--ink)}
+.empty,.loading{border-color:var(--edge);background:var(--creme);border-style:solid;border:0}
+.suggest{background:var(--creme);border:0}
+.suggest-btn{background:var(--ink);color:#fff}
+.mapcard{border:1px solid var(--line);border-radius:14px;padding:8px}
+.mapcard svg{border-radius:10px}
+.legend button{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 4px}
+.legend .n{border:0;box-shadow:inset 0 0 0 1px rgba(42,37,34,.12)}
+.pin .dot{stroke:#fff;stroke-width:2}
+.chip[data-age="all"][aria-pressed="true"],.chip[data-kiez="all"][aria-pressed="true"],.chip[data-cat="all"][aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bchip[aria-pressed="true"]{background:var(--vanille)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tab{border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 4px;margin-left:10px}
+.tab[aria-selected="true"]{border-bottom-color:var(--ink);background:none}
+.hldots span{border-color:var(--muted)} .hldots span.on{background:var(--ink);border-color:var(--ink)}
+.kinds{display:flex;flex-wrap:wrap;gap:4px 16px;margin:-4px 0 0;font-size:13px;color:var(--muted)}
+.kinds > span{display:inline-flex;align-items:center;gap:6px}
+.kinds i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(42,37,34,.2)}
+.kdot,.tag[class*="age-"]::before{box-shadow:inset 0 0 0 1px rgba(42,37,34,.22)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -268,6 +331,7 @@ footer strong{color:var(--ink)}
           <button class="tab" role="tab" id="tab-map" aria-selected="false" type="button" data-t="Karte">Karte</button>
         </div>
       </div>
+      <p class="kinds" aria-hidden="true"><span><i style="background:var(--himmel)"></i><span data-t="Bibliothek">Bibliothek</span></span><span><i style="background:var(--pfirsich)"></i><span data-t="Familienzentrum">Familienzentrum</span></span><span><i style="background:var(--salbei)"></i><span data-t="Café & Spielort">Café &amp; Spielort</span></span><span><i style="background:var(--rosa)"></i><span data-t="Kurse & Museen">Kurse &amp; Museen</span></span><span><i style="background:var(--vanille)"></i><span data-t="Weitere Orte">Weitere Orte</span></span></p>
       <div id="filternote" hidden class="filternote"><span id="filternote-text"></span><button type="button" id="clearplace" data-t="Alle Orte zeigen">Alle Orte zeigen</button></div>
       <div id="view-list" style="display:flex;flex-direction:column;gap:18px"></div>
       <div id="view-map" hidden>
@@ -359,7 +423,7 @@ footer strong{color:var(--ink)}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -390,7 +454,11 @@ footer strong{color:var(--ink)}
     b.title = LANG==='en' ? 'Auf Deutsch anzeigen' : 'Show in English';
   }
   const AGE = { all:null, baby:[0,12], klein:[12,36], kita:[36,72] };
-  const pinColors = ['var(--sky)','var(--peach)','var(--lilac)','var(--sun)','var(--pink)','var(--teal)'];
+  // One styleguide colour per kind of place: map pins, highlight cards, dots in the lists
+  const KIND_COLORS = [[/bibliothek/i,'var(--himmel)'],[/familien|stadtteil|nachbarschaft|kreativhaus/i,'var(--pfirsich)'],
+    [/caf[eé]|spielort|ludothek|spielzimmer|indoor/i,'var(--salbei)'],[/kurs|verein|sport|musik|turn|planetarium|museum/i,'var(--rosa)']];
+  const kindColor = id => { const p = P[id] || {}; const t = (p.type||'')+' '+(p.name||''); const k = KIND_COLORS.find(([re]) => re.test(t)); return k ? k[1] : 'var(--vanille)'; };
+  const kdot = id => el('span',{class:'kdot',style:'background:'+kindColor(id),'aria-hidden':'true'});
 
   const state = { week:'this', age:'all', cat:'all', kiez:'all', free:false, view:'list', place:null };
   // Bereiche: erkannt am Titel und Hinweis. Ein Eintrag kann in mehreren Bereichen sein; "cat" im Eintrag überschreibt die Erkennung.
@@ -498,7 +566,7 @@ footer strong{color:var(--ink)}
     if (!list.length){ box.append(el('div',{class:'empty'},T('Für diese Auswahl gibt es keine besonderen Highlights. Unten stehen alle regelmäßigen Termine.'))); return; }
     for (const e of list){
       const d = dayLabel(e.date);
-      box.append(el('a',{class:'hl',href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
+      box.append(el('a',{class:'hl',style:'background:'+kindColor(e.place),href:e.url || (P[e.place]||{}).url || '#',target:'_blank',rel:'noopener'},
         el('span',{class:'when'}, d.name+', '+d.date+(e.start?' · '+e.start:'')),
         el('h3',null,e.title),
         el('span',{class:'where'}, placeName(e.place)),
@@ -552,7 +620,7 @@ footer strong{color:var(--ink)}
       const todayTxt = progOnly ? '' : (isClosedDay(id, today) ? T('heute zu') : (openOn(id, today) ? T('heute ')+windowsText(openOn(id, today)) : T('heute zu')));
       box.append(el('details',{class:'op'},
         el('summary',{class:'op-top'},
-          el('div',{class:'op-head'}, el('h3',null,p.name),
+          el('div',{class:'op-head'}, el('h3',null,kdot(id),p.name),
             el('div',{class:'op-meta'}, status, el('span',{class:'addr'},TD(p.type||'')+(p.type && todayTxt ? ' · ' : '')+todayTxt)))),
         el('div',{class:'addr'},p.address),
         p.note? el('p',{style:'margin:0;color:var(--muted);font-size:14.5px'},p.note):null,
@@ -592,7 +660,7 @@ footer strong{color:var(--ink)}
           el('div',{class:'time'}, e.start || T('ganztags'), e.end? el('small',null,T('bis ')+e.end):null),
           el('div',{class:'body'},
             el('h3',null,e.title),
-            el('div',{class:'place'}, el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(e.place)}, placeName(e.place)),
+            el('div',{class:'place'}, kdot(e.place), el('button',{type:'button',class:'linkbtn',onclick:()=>pickPlace(e.place)}, placeName(e.place)),
               e.venue && pl.name && !pl.name.toLowerCase().includes(e.venue.toLowerCase()) ? el('span',{class:'venue'},'· '+e.venue) : null),
             e.note? el('p',{class:'note'},e.note):null,
             el('div',{class:'tags'},
@@ -651,8 +719,8 @@ footer strong{color:var(--ink)}
     ids.forEach((id,i)=>{
       const p = P[id], x=X(p.lng), y=Y(p.lat), r = id===state.place? 17:14, isOpen = pureOpen(id);
       const g = s('g',{class:'pin',tabindex:0,role:'button','aria-label':p.name+', '+(counts[id]||0)+T(isOpen?' offene Tage':' Termine')});
-      if (isOpen) g.append(s('rect',{class:'dot',x:x-r,y:y-r,width:2*r,height:2*r,rx:7,fill:'var(--mint)'}));
-      else g.append(s('circle',{class:'dot',cx:x,cy:y,r,fill:pinColors[i%pinColors.length]}));
+      if (isOpen) g.append(s('rect',{class:'dot',x:x-r,y:y-r,width:2*r,height:2*r,rx:7,fill:kindColor(id)}));
+      else g.append(s('circle',{class:'dot',cx:x,cy:y,r,fill:kindColor(id)}));
       g.append(s('text',{x,y:y+4,'text-anchor':'middle'}, String(counts[id]||0)));
       const pick = ()=>pickPlace(id);
       g.addEventListener('click',pick); g.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();} });
@@ -662,7 +730,7 @@ footer strong{color:var(--ink)}
     ids.forEach((id,i)=>{
       const p = P[id], isOpen = pureOpen(id), hrs = WD_ORDER.filter(w=>(p.hours||{})[String(w)]).map(w=>WD[w]).join(', ');
       lg.append(el('button',{type:'button',onclick:()=>pickPlace(id)},
-        el('span',{class:'n'+(isOpen?' sq':''),style:'background:'+(isOpen?'var(--mint)':pinColors[i%pinColors.length])}, String(counts[id]||0)),
+        el('span',{class:'n'+(isOpen?' sq':''),style:'background:'+kindColor(id)}, String(counts[id]||0)),
         el('span',null, el('span',{class:'lname'},p.name), el('span',{class:'laddr'}, (hrs? T('Offen ')+hrs+' · ' : '')+p.address)),
         el('span',{class:'lcount'},T('zeigen →'))));
     });

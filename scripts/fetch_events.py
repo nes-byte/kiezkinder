@@ -588,16 +588,7 @@ def main():
     failed = set()
     stop = today + dt.timedelta(days=DAYS_AHEAD)
     found, problems, places = [], [], {}
-    try:
-        got, places = fetch_berlinmitkind(today, stop)
-        print(f"berlinmitkind.de: {len(got)} Termine an {len(places)} Orten")
-        if not got:
-            problems.append("berlinmitkind.de: keine Termine gefunden")
-        found += got
-    except Exception as e:
-        print(f"berlinmitkind.de fehlgeschlagen: {e}", file=sys.stderr)
-        problems.append(f"berlinmitkind.de: {e}")
-        failed.add("berlinmitkind.de")
+    # berlinmitkind.de ist nicht mehr dabei (blockt Abrufe von GitHub, Entscheidung: nur eigene Quellen)
     # Bibliotheken (berlin.de) sind abgeschaltet: GitHub wird dort gesperrt, und die Listen ohne Detailseiten
     # mischen alle Bibliotheken samt Erwachsenen-Angeboten. Die festen Kinder-Termine stehen als Wochenplan in manual.json.
     for name, fn in (("KREATIVHAUS", fetch_kreativhaus),

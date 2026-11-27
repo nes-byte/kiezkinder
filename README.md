@@ -18,9 +18,8 @@ Orte und Termine für Kinder von 0 bis 6 Jahren außerhalb der Kita, in Prenzlau
 | KREATIVHAUS (Fischerinsel) | Kategorie „Familie & Kinder“ | Fischerinsel |
 | Humboldt Forum | Kinder- und Familientermine bis 6 Jahre (Lesungen, Bilderbuchkino, Theater, Bunte Paläste, Elternzeit) über die offene Termin-Schnittstelle der Website | Schloßplatz |
 | Familienzentrum Weißensee | Kurskalender ohne reine Beratungs- und Erwachsenenangebote | Mahlerstraße 4 |
-| berlinmitkind.de (HIMBEER Verlag) | Veranstaltungskalender, Altersgruppen Baby und Kita | nur Orte mit PLZ in Prenzlauer Berg, Mitte-Ost und Friedrichshain |
 
-Von berlinmitkind.de werden nur Datum, Uhrzeit, Titel, Ort und Altersangabe übernommen, keine Beschreibungstexte. Jeder Termin verlinkt zurück auf die Originalseite. Termine von Orten, die wir direkt abholen, zum Beispiel den Bibliotheken, werden dort übersprungen, damit nichts doppelt erscheint.
+Bibliotheken und berlinmitkind.de werden nicht automatisch abgeholt. Von den Bibliotheken stehen nur die regelmäßigen Kinder-Termine als Wochenplan in `data/manual.json`.
 
 Kartenpunkte kommen von OpenStreetMap (Nominatim), höchstens eine Anfrage pro Sekunde, mit Zwischenspeicher.
 

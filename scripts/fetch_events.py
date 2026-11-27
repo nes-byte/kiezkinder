@@ -230,16 +230,8 @@ def fetch_libraries(start, stop):
                 title = " ".join(a.get_text(" ").split())
                 if SCHOOL.search(title):
                     continue  # Schulkinder-Angebote
-                desc = ""
-                try:
-                    dhtml = get(detail)
-                    if dhtml:
-                        dtext = " ".join(BeautifulSoup(dhtml, "html.parser").get_text(" ").split())
-                        i = dtext.find(title)
-                        j = dtext.find("Kategorien:", i)
-                        desc = dtext[i + len(title): j if j > i else i + 900] if i >= 0 else ""
-                except requests.RequestException as e:
-                    print("  Detailseite fehlgeschlagen:", e)
+                # Nur die Liste lesen, keine Detailseiten: berlin.de sperrt sonst wegen zu vieler Anfragen
+                desc = text
                 lo, hi = parse_age(title + " " + desc)
                 if not keep(lo, hi):
                     continue

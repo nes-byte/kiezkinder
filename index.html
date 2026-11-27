@@ -486,7 +486,8 @@ footer strong{color:var(--ink)}
               el('span',{class:'tag '+ageClass(e)}, e.ageLabel || ageLabel(e.ageMin, e.ageMax, e)),
               e.cost? el('span',{class:'tag plain'}, e.cost):null,
               e.signup? el('span',{class:'tag plain'}, e.signup):null,
-              e.check? el('span',{class:'tag warn'},'nicht in den Ferien'):null
+              e.check? el('span',{class:'tag warn'},'nicht in den Ferien'):null,
+              e.hint? el('span',{class:'tag warn'}, e.hint):null
             ),
             el('a',{class:'src',href:e.url || pl.eventsUrl || pl.url || '#',target:'_blank',rel:'noopener'}, e.via ? 'Mehr bei '+e.via+' ↗' : 'Zur Seite der Einrichtung ↗')
           )
@@ -605,8 +606,10 @@ footer strong{color:var(--ink)}
     // Hand-entered entries win: an imported event with the same day, start time and title is dropped
     const mine = [].concat(manual.events||[], expandPlans(manual.plans||[], from, to));
     const key = e => e.date+'|'+(e.start||'')+'|'+(e.title||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,14);
-    const taken = new Set(mine.map(key));
-    EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date));
+    // also drop an imported event at the same place, day and start time as a weekly plan entry (titles often differ slightly)
+    const slot = e => e.place+'|'+e.date+'|'+(e.start||'');
+    const taken = new Set(mine.map(key)), slots = new Set(mine.filter(e => e.fromPlan).map(slot));
+    EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e)) && !slots.has(slot(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date));
     if (auto.updated){ const u = parse(auto.updated); document.getElementById('stand').textContent = 'Aktualisiert am '+u.getUTCDate()+'. '+MON[u.getUTCMonth()].replace(/\.$/,'')+'.'; }
     const names = Object.values(manual.places || {}).map(p=>p.name);
     const extra = Object.keys(auto.places || {}).length;

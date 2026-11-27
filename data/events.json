@@ -3,7 +3,7 @@
  "until": "2026-12-21",
  "problems": [
   "berlinmitkind.de: 403 Client Error: Forbidden for url: https://berlinmitkind.de/veranstaltungskalender/?id=1&ajax=1&view=list&age%5B%5D=baby&age%5B%5D=kitakinder&von=2026-11-27&bis=2026-12-21&seite=1",
-  "Bibliotheken: 429 Client Error: Too Many Requests for url: https://www.berlin.de/land/kalender/index.php?suchmaske&c=409&date_start=27.11.2026&date_stop=21.12.2026&kategorie%5B8%5D=3&v_ort=37541&ls=20"
+  "Bibliotheken: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
  ],
  "places": {},
  "events": [

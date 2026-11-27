@@ -383,13 +383,47 @@ footer{gap:12px;padding-top:24px}
 .topinner{max-width:752px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px}
 @media (min-width:1100px){.topinner{max-width:1360px}}
 @media (min-width:1240px){.topinner{flex-wrap:nowrap;justify-content:flex-start;gap:28px}}
+
+/* Logo stays at the far left; the rest of the nav starts on the title line (but never under the logo) */
+.topbar{display:flex;flex-direction:column;align-items:center;gap:12px}
+@media (min-width:1240px){
+  .topbar{display:block;position:sticky}
+  .topbar > .logo{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+  .topbar > .logo:hover{transform:translateY(-50%) rotate(-2deg) scale(1.03)}
+  .topinner{padding-left:max(16px, calc(190px - max(0px, (100vw - 1360px) / 2)))}
+}
+/* Hand-drawn doodles next to the headline */
+.wrap > header{position:relative}
+.doodles{position:absolute;pointer-events:none}
+.doodles img{position:absolute;height:auto;display:block}
+@media (min-width:900px){
+  .wrap > header{padding-right:min(46%,520px);min-height:320px}
+  .doodles{right:0;top:-10px;width:min(46%,500px);height:330px}
+  .d-sonne{width:118px;left:4%;top:18%}
+  .d-regen{width:104px;left:42%;top:0}
+  .d-blau{width:110px;left:2%;top:2%}
+  .d-haus{width:84px;left:46%;top:46%}
+  .d-rosa{width:78px;right:4%;top:6%}
+  .d-auto{width:120px;right:2%;top:52%}
+  .d-kringel{width:96px;left:14%;top:68%}
+  .doodles img{animation:float 7s ease-in-out infinite}
+  .doodles img:nth-child(2n){animation-delay:-2.5s;animation-duration:8s}
+  .doodles img:nth-child(3n){animation-delay:-4.5s;animation-duration:9s}
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+@media (max-width:899px){
+  .wrap > header{padding-right:70px}
+  .doodles{right:0;top:0;width:64px;height:64px}
+  .doodles img{display:none}
+  .doodles .d-sonne{display:block;width:62px;right:0;top:0}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar" id="topbar">
-<div class="topinner">
   <a class="logo" href="./"><img src="logo_playces.svg" alt="Playces" width="135" height="31"></a>
+<div class="topinner">
   <div class="filters" role="toolbar" aria-label="Filter" data-ta="Filter">
     <div class="seg" role="group" aria-label="Woche wählen" data-ta="Woche wählen">
       <button id="wk-this" type="button" aria-pressed="true" data-t="Diese Woche">Diese Woche</button>
@@ -432,6 +466,15 @@ footer{gap:12px;padding-top:24px}
 
 <div class="wrap">
   <header>
+    <div class="doodles" aria-hidden="true">
+      <img class="d-sonne" src="img/sonne.svg" alt="">
+      <img class="d-regen" src="img/regenbogen.svg" alt="">
+      <img class="d-blau" src="img/linie_blau.svg" alt="">
+      <img class="d-haus" src="img/haus.svg" alt="">
+      <img class="d-rosa" src="img/linie_rosa.svg" alt="">
+      <img class="d-auto" src="img/auto.svg" alt="">
+      <img class="d-kringel" src="img/kringel.svg" alt="">
+    </div>
     <h1 data-t="Wohin heute mit den Kleinen?">Wohin heute mit den Kleinen?</h1>
     <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
     <p class="sub"><span data-t="Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.</span> <span id="stand"></span></p>

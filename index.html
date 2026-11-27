@@ -8,7 +8,7 @@
 <title>Playces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,100,1&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: one narrow column like a fridge note: week switch + filter chips, highlights, open places, then list or hand-drawn kiez map.
    Look of the very first version: lilac paper, white cards with a plum outline and offset shadow, playful chips. Light only. */
@@ -16,31 +16,50 @@
   --bg:#F4EFFC; --surface:#FFFFFF; --ink:#2B1E3F; --muted:#6E6283; --line:#E2D8F2; --accent:#6B3FD4;
   --sun:#FFD84D; --mint:#9BE7C4; --rose:#FFB3C7; --sky:#A9D4FF; --peach:#FFC9A8; --lilac:#D9C8FF; --teal:#9FDCE0; --pink:#FFB3C7; --chip-ink:#2B1E3F;
   --map-land:#EAE1F8; --map-street:#FFFFFF; --map-park:#CDEFD9; --map-water:#C9DDF7;
-  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
-  --f-body:"Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display:"Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:18px; color-scheme:light;
 }
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
-.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.wrap{max-width:752px;margin:0 auto;display:flex;flex-direction:column;gap:22px;padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+
+/* Nav bar with logo and all filters */
+.topbar{position:relative;z-index:30;background:var(--surface);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:760px){.topbar{position:sticky;top:0}}
+.logo{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1;color:var(--accent);display:flex;letter-spacing:.01em}
+.logo span{display:inline-block}
+.logo span:nth-child(3n){transform:rotate(-5deg)} .logo span:nth-child(odd){transform:translateY(1px)}
+.logo span:nth-child(2){color:#E08A2E} .logo span:nth-child(5){color:#D4507A}
+.filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;flex:0 1 auto;min-width:0}
+@media (min-width:1000px){.topbar{flex-wrap:nowrap}}
+.fpill{position:relative}
+.fpill summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:var(--surface);border:2px solid var(--ink);border-radius:999px;padding:6px 12px 6px 14px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .15s,box-shadow .15s,background-color .15s}
+.fpill summary::-webkit-details-marker{display:none}
+.fpill summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.fpill[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.fpill summary:hover{transform:translateY(-1px) rotate(-1deg)}
+.fpill:nth-of-type(even) summary:hover{transform:translateY(-1px) rotate(1deg)}
+.fpill[open] summary{box-shadow:3px 3px 0 var(--ink)}
+.fpill.set summary{background:var(--setc,var(--sun))}
+.panel{position:absolute;top:calc(100% + 10px);left:0;z-index:40;background:var(--surface);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);
+  padding:12px;display:flex;flex-wrap:wrap;gap:8px;width:max-content;max-width:min(380px,calc(100vw - 32px));transform-origin:top left;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}
 a{color:var(--accent)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-header{position:relative;display:flex;flex-direction:column;gap:6px;padding-top:8px}
-.kicker{padding-right:70px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h1{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;font-size:clamp(34px,8vw,54px);line-height:1.02;margin:0;text-wrap:balance;padding-right:70px}
+.wrap > header{position:relative;display:flex;flex-direction:column;gap:6px;padding-top:8px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0;text-wrap:balance}
 h1 em{font-style:italic;color:var(--accent)}
 .squiggle{display:block;width:160px;height:12px;margin-top:2px}
 .squiggle path{stroke:var(--sun);stroke-width:5;fill:none;stroke-linecap:round}
 .sub{color:var(--muted);max-width:52ch;margin:4px 0 0}
-.doodle{position:absolute;right:0;top:0;width:86px;height:86px;pointer-events:none}
-@media (max-width:480px){.doodle{width:60px;height:60px}}
 
 .controls{display:flex;flex-direction:column;gap:12px}
 .filtergroup{display:flex;flex-direction:column;gap:6px}
@@ -66,7 +85,7 @@ h1 em{font-style:italic;color:var(--accent)}
 .fchip[aria-pressed="true"]{background:var(--mint);border-style:solid}
 
 .sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:650;font-size:26px;margin:0}
+h2{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.1;margin:0}
 .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .hl-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);gap:12px;overflow-x:auto;padding:4px 6px 10px 2px;scroll-snap-type:x mandatory}
 @media (min-width:640px){.hl-row{grid-auto-columns:calc(50% - 6px)}}
@@ -75,7 +94,7 @@ h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:6
 .hl:nth-child(3n+2){background:var(--rose)}
 .hl:nth-child(3n+3){background:var(--mint)}
 .hl .when{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.hl h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-size:21px;line-height:1.15;margin:0;text-wrap:balance}
+.hl h3{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.15;margin:0;text-wrap:balance}
 .hl .where{font-size:14px}
 .hl .tag.plain{border-color:var(--ink);color:var(--chip-ink)}
 .empty,.loading{color:var(--muted);background:var(--surface);border:2px dashed var(--line);border-radius:var(--r);padding:16px}
@@ -85,7 +104,7 @@ h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:6
 .tab[aria-selected="true"]{background:var(--surface);box-shadow:3px 3px 0 var(--ink)}
 
 .day{display:flex;flex-direction:column;gap:10px}
-.dayhead{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 0 4px;display:flex;align-items:baseline;gap:10px}
+.dayhead{position:sticky;top:var(--topbar-h,0px);z-index:2;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 0 4px;display:flex;align-items:baseline;gap:10px}
 .dayhead .dname{font-family:var(--f-display);font-weight:700;font-size:22px}
 .dayhead .ddate{color:var(--muted);font-variant-numeric:tabular-nums}
 .dayhead .today{background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;text-transform:uppercase;letter-spacing:.06em}
@@ -117,7 +136,7 @@ h2{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:6
 .op-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .op-top::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 0;flex:none;transition:transform .15s}
 details.op[open] .op-top::after{transform:rotate(-135deg);margin:4px 4px 0 0}
-.op h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100,"WONK" 1;font-size:22px;margin:0;line-height:1.15}
+.op h3{font-family:var(--f-display);font-weight:700;font-size:21px;margin:0;line-height:1.15}
 .op .addr{font-size:14px;color:var(--muted)}
 .status{font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px;border:2px solid var(--ink);white-space:nowrap}
 .status.on{background:var(--mint);color:var(--chip-ink)}
@@ -158,60 +177,48 @@ footer strong{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <svg class="doodle" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="22" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/>
-      <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
-        <line x1="50" y1="8" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="92"/>
-        <line x1="8" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="92" y2="50"/>
-        <line x1="20" y1="20" x2="28" y2="28"/><line x1="72" y1="72" x2="80" y2="80"/>
-        <line x1="80" y1="20" x2="72" y2="28"/><line x1="20" y1="80" x2="28" y2="72"/>
-      </g>
-      <circle cx="43" cy="47" r="2.5" fill="var(--ink)"/><circle cx="57" cy="47" r="2.5" fill="var(--ink)"/>
-      <path d="M42 56 Q50 63 58 56" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </svg>
-    <span class="kicker">Playces · 0 bis 6 Jahre</span>
-    <h1>Was ist los im <em>Kiez</em>?</h1>
-    <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
-    <p class="sub">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee. <span id="stand"></span></p>
-  </header>
-
-  <div class="controls">
+<header class="topbar" id="topbar">
+  <p class="logo" aria-label="Playces"><span>P</span><span>l</span><span>a</span><span>y</span><span>c</span><span>e</span><span>s</span></p>
+  <div class="filters" role="toolbar" aria-label="Filter">
     <div class="seg" role="group" aria-label="Woche wählen">
       <button id="wk-this" type="button" aria-pressed="true">Diese Woche</button>
       <button id="wk-next" type="button" aria-pressed="false">Nächste Woche</button>
     </div>
-    <div class="filtergroup"><span class="flabel">Alter</span>
-    <div class="chips" role="group" aria-label="Alter filtern">
-      <button class="chip" type="button" data-age="all" aria-pressed="true">Alle Alter</button>
-      <button class="chip" type="button" data-age="baby" aria-pressed="false">Baby 0–1</button>
-      <button class="chip" type="button" data-age="klein" aria-pressed="false">Kleinkind 1–3</button>
-      <button class="chip" type="button" data-age="kita" aria-pressed="false">Kita 3–6</button>
-    </div>
-    </div>
-    <div class="filtergroup"><span class="flabel">Kiez</span>
-    <div class="chips" role="group" aria-label="Kiez filtern">
-      <button class="chip kchip" type="button" data-kiez="all" aria-pressed="true">Alle Kieze</button>
-      <button class="chip kchip" type="button" data-kiez="pb" aria-pressed="false">Prenzlauer Berg</button>
-      <button class="chip kchip" type="button" data-kiez="mitte" aria-pressed="false">Mitte</button>
-      <button class="chip kchip" type="button" data-kiez="fhain" aria-pressed="false">Friedrichshain</button>
-      <button class="chip kchip" type="button" data-kiez="weissensee" aria-pressed="false">Weißensee</button>
-    </div>
-    </div>
-    <div class="filtergroup"><span class="flabel">Bereich</span>
-    <div class="chips" role="group" aria-label="Bereich filtern">
-      <button class="chip bchip" type="button" data-cat="all" aria-pressed="true">Alles</button>
-      <button class="chip bchip" type="button" data-cat="treff" aria-pressed="false">Offene Treffs</button>
-      <button class="chip bchip" type="button" data-cat="bewegung" aria-pressed="false">Bewegung</button>
-      <button class="chip bchip" type="button" data-cat="musik" aria-pressed="false">Musik</button>
-      <button class="chip bchip" type="button" data-cat="lesen" aria-pressed="false">Bücher, Sprache &amp; Theater</button>
-      <button class="chip bchip" type="button" data-cat="kreativ" aria-pressed="false">Basteln</button>
-      <button class="chip bchip" type="button" data-cat="besonders" aria-pressed="false">Feste &amp; Besonderes</button>
-      <button class="chip fchip" type="button" id="free" aria-pressed="false">Ohne Anmeldung</button>
-    </div>
-    </div>
+    <details class="fpill" id="f-age"><summary><span id="f-age-v">Alle Alter</span></summary>
+      <div class="panel" role="group" aria-label="Alter">
+        <button class="chip" type="button" data-age="all" data-label="Alle Alter">Alle Alter</button>
+        <button class="chip" type="button" data-age="baby" data-label="Baby 0–1" data-c="var(--mint)">Baby 0–1</button>
+        <button class="chip" type="button" data-age="klein" data-label="Kleinkind 1–3" data-c="var(--sun)">Kleinkind 1–3</button>
+        <button class="chip" type="button" data-age="kita" data-label="Kita 3–6" data-c="var(--rose)">Kita 3–6</button>
+      </div></details>
+    <details class="fpill" id="f-kiez"><summary><span id="f-kiez-v">Alle Kieze</span></summary>
+      <div class="panel" role="group" aria-label="Kiez">
+        <button class="chip" type="button" data-kiez="all" data-label="Alle Kieze">Alle Kieze</button>
+        <button class="chip" type="button" data-kiez="pb" data-label="Prenzlauer Berg" data-c="var(--sky)">Prenzlauer Berg</button>
+        <button class="chip" type="button" data-kiez="mitte" data-label="Mitte" data-c="var(--peach)">Mitte</button>
+        <button class="chip" type="button" data-kiez="fhain" data-label="Friedrichshain" data-c="var(--rose)">Friedrichshain</button>
+        <button class="chip" type="button" data-kiez="weissensee" data-label="Weißensee" data-c="var(--mint)">Weißensee</button>
+      </div></details>
+    <details class="fpill" id="f-cat"><summary><span id="f-cat-v">Alle Bereiche</span></summary>
+      <div class="panel" role="group" aria-label="Bereich">
+        <button class="chip bchip" type="button" data-cat="all" data-label="Alle Bereiche">Alles</button>
+        <button class="chip bchip" type="button" data-cat="treff" data-label="Offene Treffs">Offene Treffs</button>
+        <button class="chip bchip" type="button" data-cat="bewegung" data-label="Bewegung">Bewegung</button>
+        <button class="chip bchip" type="button" data-cat="musik" data-label="Musik">Musik</button>
+        <button class="chip bchip" type="button" data-cat="lesen" data-label="Bücher &amp; Theater">Bücher, Sprache &amp; Theater</button>
+        <button class="chip bchip" type="button" data-cat="kreativ" data-label="Basteln">Basteln</button>
+        <button class="chip bchip" type="button" data-cat="besonders" data-label="Feste &amp; Besonderes">Feste &amp; Besonderes</button>
+      </div></details>
+    <button class="chip fchip" type="button" id="free" aria-pressed="false">Ohne Anmeldung</button>
   </div>
+</header>
+
+<div class="wrap">
+  <header>
+    <h1>Wohin heute mit den Kleinen?</h1>
+    <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
+    <p class="sub">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee. <span id="stand"></span></p>
+  </header>
 
   <div id="loading" class="loading">Termine werden geladen …</div>
 
@@ -379,7 +386,7 @@ footer strong{color:var(--ink)}
   }
   function dayLabel(ds){ const d = parse(ds); return { name: DAYS[d.getUTCDay()], date: d.getUTCDate()+'. '+MON[d.getUTCMonth()] }; }
   const placeName = id => (P[id] && P[id].name) || id;
-  function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'}); }
+  function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10-(innerWidth>=760?document.getElementById('topbar').offsetHeight:0),behavior:'smooth'}); }
 
   function renderHighlights(){
     const box = document.getElementById('hl'); box.replaceChildren();
@@ -417,7 +424,7 @@ footer strong{color:var(--ink)}
     const box = document.getElementById('openplaces'); box.replaceChildren();
     const ids = openCatOk() ? openIds().filter(id => ageMatch(P[id]) && kiezMatchPlace(id)) : [];
     document.getElementById('open-section').hidden = !openIds().length || !openCatOk();
-    if (!ids.length){ box.append(el('div',{class:'empty'},'Für diese Altersgruppe ist noch kein offener Ort eingetragen.')); return; }
+    if (!ids.length){ box.append(el('div',{class:'empty'},'Für diese Auswahl ist noch kein offener Ort eingetragen.')); return; }
     const todayWd = td.getUTCDay();
     const openNow = id => !!currentWindow(id);
     ids.sort((a,b) => (openNow(b) - openNow(a)) || (P[a].type||'').localeCompare(P[b].type||'') || P[a].name.localeCompare(P[b].name));
@@ -554,6 +561,13 @@ footer strong{color:var(--ink)}
     document.querySelectorAll('.chip[data-cat]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.cat===state.cat));
     document.querySelectorAll('.chip[data-kiez]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.kiez===state.kiez));
     document.getElementById('free').setAttribute('aria-pressed', state.free);
+    // Pills in the nav bar show the current choice and take its colour
+    for (const [pill, key] of [['f-age','age'],['f-kiez','kiez'],['f-cat','cat']]){
+      const chip = document.querySelector('#'+pill+' .chip[data-'+key+'="'+state[key]+'"]');
+      document.getElementById(pill+'-v').textContent = chip ? chip.dataset.label : '';
+      const d = document.getElementById(pill); d.classList.toggle('set', state[key]!=='all');
+      d.style.setProperty('--setc', (chip && chip.dataset.c) || 'var(--sun)');
+    }
     document.getElementById('tab-list').setAttribute('aria-selected', state.view==='list');
     document.getElementById('tab-map').setAttribute('aria-selected', state.view==='map');
     document.getElementById('view-list').hidden = state.view!=='list';
@@ -566,9 +580,18 @@ footer strong{color:var(--ink)}
 
   document.getElementById('wk-this').addEventListener('click',()=>{state.week='this';render();});
   document.getElementById('wk-next').addEventListener('click',()=>{state.week='next';render();});
-  document.querySelectorAll('.chip[data-age]').forEach(c=>c.addEventListener('click',()=>{ state.age=c.dataset.age; remember(); render(); }));
-  document.querySelectorAll('.chip[data-kiez]').forEach(c=>c.addEventListener('click',()=>{ state.kiez=c.dataset.kiez; remember(); render(); }));
-  document.querySelectorAll('.chip[data-cat]').forEach(c=>c.addEventListener('click',()=>{ state.cat=c.dataset.cat; remember(); render(); }));
+  const closePills = except => document.querySelectorAll('.fpill[open]').forEach(d => { if (d!==except) d.open = false; });
+  const choose = (key, c) => { state[key]=c.dataset[key]; remember(); render(); setTimeout(()=>closePills(), 180); };
+  document.querySelectorAll('.chip[data-age]').forEach(c=>c.addEventListener('click',()=>choose('age',c)));
+  document.querySelectorAll('.chip[data-kiez]').forEach(c=>c.addEventListener('click',()=>choose('kiez',c)));
+  document.querySelectorAll('.chip[data-cat]').forEach(c=>c.addEventListener('click',()=>choose('cat',c)));
+  document.querySelectorAll('.fpill').forEach(d=>d.addEventListener('toggle',()=>{ if (!d.open) return; closePills(d);
+    // keep the panel on screen on narrow phones
+    const p = d.querySelector('.panel'); p.style.left='0px'; const r = p.getBoundingClientRect(); if (r.right > innerWidth-12) p.style.left = (innerWidth-12-r.right)+'px'; }));
+  document.addEventListener('click', ev => { if (!ev.target.closest('.fpill')) closePills(); });
+  document.addEventListener('keydown', ev => { if (ev.key==='Escape') closePills(); });
+  const syncTop = () => document.documentElement.style.setProperty('--topbar-h', innerWidth>=760 ? document.getElementById('topbar').offsetHeight+'px' : '0px');
+  addEventListener('resize', syncTop); syncTop();
   document.getElementById('free').addEventListener('click',()=>{ state.free=!state.free; remember(); render(); });
   document.getElementById('tab-list').addEventListener('click',()=>{state.view='list';render();});
   document.getElementById('tab-map').addEventListener('click',()=>{state.view='map';render();});

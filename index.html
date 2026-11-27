@@ -421,6 +421,15 @@ footer{gap:12px;padding-top:24px}
 /* Intro text runs wider (about to the middle of the second highlight card); the update date sits in its own line */
 .sub{max-width:min(720px,100%);font-size:17px;line-height:1.6;text-wrap:pretty}
 .stand{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+/* Doodles scattered in the background instead of one cluster next to the headline */
+.doodles{display:none!important}
+.wrap > header{padding-right:0!important;min-height:0!important}
+body{position:relative}
+.bgdoodles{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bgdoodles img{position:absolute;height:auto;opacity:.22}
+.wrap{position:relative;z-index:1}
+@media (max-width:899px){.bgdoodles img{opacity:.16}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -468,6 +477,7 @@ footer{gap:12px;padding-top:24px}
 </div>
 </header>
 
+<div class="bgdoodles" id="bgdoodles" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <div class="doodles" aria-hidden="true">
@@ -973,6 +983,7 @@ footer{gap:12px;padding-top:24px}
     if (META.names) document.getElementById('sources').textContent = T('Dabei: ') + META.names.join(', ')
       + (META.extra ? T(' sowie ')+META.extra+T(' weitere Orte aus dem Veranstaltungskalender von berlinmitkind.de (HIMBEER).') : '.');
     renderHighlights(); renderOpen(); renderList(); renderMap();
+    requestAnimationFrame(placeDoodles);
     document.getElementById('hl').scrollLeft = 0; requestAnimationFrame(hlHints);
   }
 
@@ -1016,6 +1027,38 @@ footer{gap:12px;padding-top:24px}
     const p = d.querySelector('.panel'); p.style.left='0px'; const r = p.getBoundingClientRect(); if (r.right > innerWidth-12) p.style.left = (innerWidth-12-r.right)+'px'; }));
   document.addEventListener('click', ev => { if (!ev.target.closest('.fpill')) closePills(); });
   document.addEventListener('keydown', ev => { if (ev.key==='Escape') closePills(); });
+
+  // ---- Background doodles: same "random" spread on every visit (seeded), redone when the page height changes ----
+  const DOODLES = ['sonne','regenbogen','haus','kringel','auto','linie_blau','linie_rosa'];
+  let doodleH = 0;
+  function placeDoodles(){
+    const layer = document.getElementById('bgdoodles');
+    const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
+    if (Math.abs(H - doodleH) < 200 && layer.childElementCount) return;
+    doodleH = H; layer.style.height = H+'px'; layer.replaceChildren();
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const small = W < 900, step = small ? 460 : 340;
+    let i = 0;
+    for (let y = 90; y < H - 120; y += step * (0.8 + rnd() * 0.5)){
+      const img = document.createElement('img');
+      img.src = 'img/' + DOODLES[i % DOODLES.length] + '.svg'; img.alt = '';
+      const w = (small ? 46 : 70) + rnd() * (small ? 24 : 60);
+      // alternate sides, keep a little distance from the edges
+      let side = i % 2 === 0, x = side ? 2 + rnd() * 18 : 78 + rnd() * 18;
+      // desktop: once the map column starts, keep doodles in the list column (the map would cover them)
+      const mapTop = !small && document.getElementById('mapside') ? document.getElementById('mapside').getBoundingClientRect().top + scrollY : Infinity;
+      if (!small && y > mapTop - 60) x = side ? 4 + rnd() * 10 : 30 + rnd() * 14;
+      if (y < (small ? 600 : 420)) x = small ? 82 + rnd() * 10 : 62 + rnd() * 30;   // keep the big headline and intro free
+      // do not sit right behind a day heading or a section title (measured on the text itself, not the full-width box)
+      const textBox = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
+      const hit = [...document.querySelectorAll('.dayhead, .wrap > header h1, .wrap > header .sub, .sectionhead h2, .hl')].some(n => { const r = textBox(n), t = r.top + scrollY;
+        return y + w > t - 16 && y < t + r.height + 16 && (x/100*W) + w/2 > r.left - 8 && (x/100*W) - w/2 < r.right + 8; });
+      if (hit) { i++; continue; }
+      img.style.cssText = `width:${w}px;left:calc(${x}% - ${w/2}px);top:${y}px;transform:rotate(${(rnd()*30-15).toFixed(1)}deg)`;
+      layer.append(img); i++;
+    }
+  }
+  addEventListener('resize', ()=>{ doodleH = 0; placeDoodles(); });
   const syncTop = () => document.documentElement.style.setProperty('--topbar-h', innerWidth>=760 ? document.getElementById('topbar').offsetHeight+'px' : '0px');
   addEventListener('resize', syncTop); syncTop();
   document.getElementById('free').addEventListener('click',()=>{ state.free=!state.free; remember(); render(); });

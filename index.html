@@ -458,6 +458,22 @@ body{position:relative}
   .doodles img{display:none}
   .doodles .d-regen{display:block;width:78px;right:0;left:auto;top:0}
 }
+
+/* Drawings, round 4: four next to the headline, shifted down towards the highlights; less space above the highlights */
+.bgdoodles{display:none}
+.doodles{z-index:-1}
+@media (min-width:900px){
+  .wrap > header{min-height:0!important;padding-right:min(40%,460px)!important}
+  .doodles{right:0;top:auto;bottom:-30px;width:min(40%,460px);height:300px}
+  .doodles .d-regen{width:180px;left:8%;top:0}
+  .doodles .d-sonne{width:112px;left:2%;top:58%}
+  .doodles .d-kringel{width:84px;left:64%;top:4%}
+  .doodles .d-auto{width:148px;left:46%;top:52%}
+  .doodles .d-sonne{animation-delay:-1.5s;animation-duration:7.5s}
+}
+#hl-section{margin-top:0!important}
+.wrap > header + #loading{margin-top:0!important}
+@media (min-width:1100px){ .wrap{row-gap:56px} #hl-section{margin-top:-8px!important} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -510,6 +526,7 @@ body{position:relative}
   <header>
     <div class="doodles" aria-hidden="true">
       <img class="d-regen" src="img/regenbogen.svg" alt="">
+      <img class="d-sonne" src="img/sonne.svg" alt="">
       <img class="d-kringel" src="img/kringel.svg" alt="">
       <img class="d-auto" src="img/auto.svg" alt="">
     </div>
@@ -1057,6 +1074,7 @@ body{position:relative}
   const DOODLES = ['sonne','linie_blau','haus','linie_rosa'];
   let doodleH = 0;
   function placeDoodles(){
+    return; // margins stay empty (only the four drawings next to the headline)
     // Sun, house and the two lines sit in the white margins left and right of the content, far apart
     const layer = document.getElementById('bgdoodles');
     const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;

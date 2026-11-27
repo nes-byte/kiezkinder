@@ -487,6 +487,47 @@
    "ageMin": 0,
    "ageMax": null,
    "cost": "meist kostenlos"
+  },
+  "littleones": {
+   "name": "Little Ones Café",
+   "type": "Kindercafé",
+   "group": "spielen",
+   "address": "Karl-Marx-Allee 92, 10243 Berlin",
+   "lat": 52.5176,
+   "lng": 13.429,
+   "url": "https://www.instagram.com/little_ones_cafe/?hl=de",
+   "linkLabel": "Instagram",
+   "ageMin": 0,
+   "ageMax": null,
+   "note": "Kindercafé mit Spielbereich.",
+   "hours": {
+    "1": [
+     "10:00",
+     "19:00"
+    ],
+    "3": [
+     "10:00",
+     "19:00"
+    ],
+    "4": [
+     "10:00",
+     "19:00"
+    ],
+    "5": [
+     "10:00",
+     "19:00"
+    ],
+    "6": [
+     "10:00",
+     "19:00"
+    ],
+    "0": [
+     "10:00",
+     "19:00"
+    ]
+   },
+   "hoursNote": "Dienstags geschlossen. Keine eigene Website, aktuelle Infos auf Instagram.",
+   "cost": "kleine Gebühr für Kinder"
   }
  },
  "plans": [

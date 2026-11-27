@@ -417,6 +417,10 @@ footer{gap:12px;padding-top:24px}
   .doodles img{display:none}
   .doodles .d-sonne{display:block;width:62px;right:0;top:0}
 }
+
+/* Intro text runs wider (about to the middle of the second highlight card); the update date sits in its own line */
+.sub{max-width:min(720px,100%);font-size:17px;line-height:1.6;text-wrap:pretty}
+.stand{margin:2px 0 0;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -477,7 +481,8 @@ footer{gap:12px;padding-top:24px}
     </div>
     <h1 data-t="Wohin heute mit den Kleinen?">Wohin heute mit den Kleinen?</h1>
     <svg class="squiggle" viewBox="0 0 160 12" aria-hidden="true"><path d="M3 7 Q 17 1 31 7 T 59 7 T 87 7 T 115 7 T 143 7 T 157 6"/></svg>
-    <p class="sub"><span data-t="Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.</span> <span id="stand"></span></p>
+    <p class="sub"><span data-t="Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.">Orte und Termine für Kinder von 0 bis 6, außerhalb der Kita: Familienzentren, Bibliotheken, Cafés und mehr in Prenzlauer Berg, Mitte, Friedrichshain und Weißensee.</span></p>
+    <p class="stand" id="stand"></p>
   </header>
 
   <div id="loading" class="loading" data-t="Termine werden geladen …">Termine werden geladen …</div>

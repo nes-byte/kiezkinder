@@ -474,6 +474,14 @@ body{position:relative}
 #hl-section{margin-top:0!important}
 .wrap > header + #loading{margin-top:0!important}
 @media (min-width:1100px){ .wrap{row-gap:56px} #hl-section{margin-top:-8px!important} }
+
+/* Add-to-calendar row under each event */
+.calrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:4px}
+.calbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);background:var(--surface);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);transition:transform .15s,background-color .15s}
+.calbtn:hover{background:var(--vanille);transform:translateY(-1px) rotate(-1deg)}
+.calico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pfirsich);font-weight:800;font-size:14px;line-height:1}
+.callink{font-size:13px;color:var(--muted)}
+.callink:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -659,7 +667,7 @@ body{position:relative}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','In meinen Kalender':'Add to my calendar','Google Kalender':'Google Calendar','Die einzige Bibliothek hier, die auch sonntags offen hat.':'The only library here that is also open on Sundays.','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -808,6 +816,45 @@ body{position:relative}
   function hot(id, on){ const g = document.querySelector('#map .pin[data-id="'+CSS.escape(id)+'"]'); if (g) g.classList.toggle('hot', on); }
   // Tap on a place in the list: on desktop its pin pulses; on phones the list filters to that place
   const showPlace = id => isWide() ? pulse(id) : pickPlace(id);
+
+  // ---- Add an event to your own calendar: .ics file (Apple, Outlook, most apps) or a Google Calendar link ----
+  const pad = n => String(n).padStart(2,'0');
+  function evTimes(e){
+    const d = e.date.replace(/-/g,'');
+    if (!e.start) return { allDay:true, start:d, end:fmt(addDays(parse(e.date),1)).replace(/-/g,'') };
+    const st = e.start.replace(':','')+'00';
+    let en = e.end ? e.end.replace(':','')+'00' : pad((+e.start.slice(0,2)+1)%24)+e.start.slice(3,5)+'00';
+    return { allDay:false, start:d+'T'+st, end:d+'T'+en };
+  }
+  const evPlace = e => { const p = P[e.place]||{}; return [e.placeLabel || p.name, p.address].filter(Boolean).join(', '); };
+  const evText = e => [e.note, ageTxt(e), e.cost, e.signup, e.url || (P[e.place]||{}).url].filter(Boolean).join('\n');
+  function icsFor(e){
+    const esc = v => String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+    const fold = l => { const out=[]; while (l.length > 60){ out.push(l.slice(0,60)); l=" "+l.slice(60); } out.push(l); return out.join('\r\n'); };
+    const t = evTimes(e), now = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    const tz = ['BEGIN:VTIMEZONE','TZID:Europe/Berlin','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT',
+                'BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Playces//Kalender//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'].concat(t.allDay ? [] : tz, [
+      'BEGIN:VEVENT','UID:'+(e.date+'-'+(e.start||'')+'-'+e.place+'-'+(e.title||'')).replace(/[^A-Za-z0-9-]/g,'')+'@playces','DTSTAMP:'+now,
+      t.allDay ? 'DTSTART;VALUE=DATE:'+t.start : 'DTSTART;TZID=Europe/Berlin:'+t.start,
+      t.allDay ? 'DTEND;VALUE=DATE:'+t.end : 'DTEND;TZID=Europe/Berlin:'+t.end,
+      'SUMMARY:'+esc(e.title),'LOCATION:'+esc(evPlace(e)),'DESCRIPTION:'+esc(evText(e))].concat(e.url ? ['URL:'+e.url] : [], ['END:VEVENT','END:VCALENDAR']));
+    return lines.map(fold).join('\r\n')+'\r\n';
+  }
+  function downloadIcs(e){
+    const blob = new Blob([icsFor(e)], {type:'text/calendar;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = (e.title||'termin').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+e.date+'.ics';
+    document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function googleCal(e){
+    const t = evTimes(e);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title||'')+'&dates='+t.start+'/'+t.end
+      +(t.allDay?'':'&ctz=Europe%2FBerlin')+'&location='+encodeURIComponent(evPlace(e))+'&details='+encodeURIComponent(evText(e));
+  }
+  const calRow = e => el('div',{class:'calrow'},
+    el('button',{type:'button',class:'calbtn',onclick:()=>downloadIcs(e)}, el('span',{class:'calico','aria-hidden':'true'},'+'), T('In meinen Kalender')),
+    el('a',{href:googleCal(e),target:'_blank',rel:'noopener',class:'callink'}, T('Google Kalender')));
   function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10-(innerWidth>=760?document.getElementById('topbar').offsetHeight:0),behavior:'smooth'}); }
 
   function renderHighlights(){
@@ -932,7 +979,8 @@ body{position:relative}
               e.check? el('span',{class:'tag warn'},T('nicht in den Ferien')):null,
               e.hint? el('span',{class:'tag warn'}, TD(e.hint)):null
             ),
-            e.via ? el('span',{class:'src'},T('Mehr bei ')+e.via) : null
+            e.via ? el('span',{class:'src'},T('Mehr bei ')+e.via) : null,
+            calRow(e)
           )
         ));
       }

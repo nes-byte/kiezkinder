@@ -530,6 +530,50 @@
    },
    "hoursNote": "Dienstags geschlossen. Keine eigene Website, aktuelle Infos auf Instagram.",
    "cost": "kleine Gebühr für Kinder"
+  },
+  "pablo": {
+   "name": "Pablo-Neruda-Bibliothek",
+   "type": "Bibliothek",
+   "address": "Frankfurter Allee 14a, 10247 Berlin",
+   "lat": 52.5155,
+   "lng": 13.4568,
+   "url": "https://www.berlin.de/stadtbibliothek-friedrichshain-kreuzberg/aktuelles/aktuelle-oeffnungszeiten/",
+   "ageMin": 0,
+   "ageMax": null,
+   "ageLabel": "alle Alter",
+   "note": "Die einzige Bibliothek hier, die auch sonntags offen hat.",
+   "hours": {
+    "0": [
+     "10:00",
+     "19:00"
+    ],
+    "1": [
+     "10:00",
+     "19:00"
+    ],
+    "2": [
+     "10:00",
+     "19:00"
+    ],
+    "3": [
+     "10:00",
+     "19:00"
+    ],
+    "4": [
+     "10:00",
+     "19:00"
+    ],
+    "5": [
+     "10:00",
+     "19:00"
+    ],
+    "6": [
+     "10:00",
+     "19:00"
+    ]
+   },
+   "hoursNote": "Sonntags den ganzen Tag „servicefrei“: offen, aber ohne Personal. Feiertage bitte vorher auf der Website prüfen.",
+   "cost": "kostenlos"
   }
  },
  "plans": [

@@ -1,0 +1,22 @@
+rules_version = '2';
+// Playces: anonymous "Ich gehe hin" counter.
+// Anyone may read the numbers. A click may only create a counter at 1 or change it by exactly +1 / -1.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /going/{id} {
+      allow read: if true;
+      allow create: if id.matches('^[a-z0-9-]{8,80}$')
+                    && request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count == 1;
+      allow update: if request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count is int
+                    && request.resource.data.count >= 0
+                    && (request.resource.data.count == resource.data.count + 1
+                        || request.resource.data.count == resource.data.count - 1);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

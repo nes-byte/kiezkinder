@@ -126,7 +126,7 @@ ol{margin:6px 0 0;padding-left:20px}
     <section id="tab-fetch" class="group" hidden>
       <div class="card">
         <h2>Online-Kalender</h2>
-        <p style="margin:0">Bibliotheken und KREATIVHAUS werden am 1. und 15. jedes Monats automatisch abgeholt. Mit dem Knopf holst du sie sofort ab. Das dauert ca. 3–5 Minuten.</p>
+        <p style="margin:0">KREATIVHAUS, Familienzentrum Weißensee und Humboldt Forum werden am 1. und 15. jedes Monats automatisch abgeholt. Mit dem Knopf holst du sie sofort ab. Das dauert ca. 3–5 Minuten.</p>
         <div class="row"><button class="btn" type="button" id="btn-fetch">Jetzt abholen</button><span id="fetch-status" class="muted"></span></div>
         <div id="fetch-info" class="muted" style="font-size:14px"></div>
       </div>
@@ -138,6 +138,15 @@ ol{margin:6px 0 0;padding-left:20px}
           <button class="btn primary" type="button" id="code-set">Code setzen</button>
           <button class="btn small danger" type="button" id="code-off">Code entfernen</button></div>
         <p class="muted" style="margin:0;font-size:14px">Groß-/Kleinschreibung und Leerzeichen spielen beim Eingeben keine Rolle. Danach unten auf „Veröffentlichen“ klicken.</p>
+      </div>
+      <div class="card">
+        <h2>„Ich gehe hin“-Zähler (Firebase)</h2>
+        <p style="margin:0">Eltern können bei jedem Termin anonym „Ich gehe hin“ antippen. Die Zahlen liegen in deiner Firebase-Datenbank. Füge hier den Block <code>firebaseConfig</code> aus der Firebase-Konsole ein. Gespeichert werden nur Projekt-ID und Web-API-Schlüssel.</p>
+        <p id="fb-status" style="margin:0;font-weight:700"></p>
+        <textarea id="fb-config" rows="5" placeholder="const firebaseConfig = { apiKey: &quot;AIza…&quot;, projectId: &quot;playces-…&quot;, … };" style="width:100%;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <div class="row"><button class="btn primary" type="button" id="fb-set">Übernehmen</button>
+          <button class="btn small danger" type="button" id="fb-off">Zähler ausschalten</button></div>
+        <p class="muted" style="margin:0;font-size:14px">Der Web-API-Schlüssel ist bei Firebase kein Geheimnis: Er steht in jeder Firebase-Website im Quelltext. Geschützt wird die Datenbank über die Sicherheitsregeln. Danach unten auf „Veröffentlichen“ klicken.</p>
       </div>
     </section>
 
@@ -220,7 +229,7 @@ ol{margin:6px 0 0;padding-left:20px}
     sha = f.sha; data = JSON.parse(b64decode(f.content));
     data.places ||= {}; data.plans ||= []; data.events ||= []; data.settings ||= {}; data.handled ||= [];
     $('sg-form').value = data.settings.suggestUrl || ''; $('sg-csv').value = cfg.csvUrl || '';
-    showCode();
+    showCode(); showFb();
     dirty = 0; renderAll();
     if (cfg.csvUrl) loadSuggestions();
   }
@@ -531,6 +540,18 @@ ol{margin:6px 0 0;padding-left:20px}
     $('code-status').textContent += ' Neuer Code „'+c+'“ ist gesetzt. Jetzt unten veröffentlichen.';
   });
   $('code-off').addEventListener('click', ()=>{ delete data.settings.accessHash; markDirty(); showCode(); });
+
+  // ---- "Ich gehe hin" counter: Firebase project ID + web API key (public by design; rules protect the data) ----
+  function showFb(){ const f = data.settings.firebase; $('fb-status').textContent = f ? 'Zähler ist an (Projekt „'+f.projectId+'“).' : 'Zähler ist aus.'; }
+  $('fb-set').addEventListener('click', ()=>{
+    const t = $('fb-config').value;
+    const key = (t.match(/AIza[0-9A-Za-z_-]{30,45}/)||[])[0];
+    const pid = (t.match(/projectId["']?\s*:\s*["']([a-z0-9-]{4,40})["']/)||[])[1];
+    if (!key || !pid){ $('fb-status').textContent = 'Im eingefügten Text fehlen apiKey oder projectId. Bitte den ganzen firebaseConfig-Block einfügen.'; return; }
+    data.settings.firebase = {projectId: pid, apiKey: key}; $('fb-config').value = ''; markDirty(); showFb();
+    $('fb-status').textContent += ' Jetzt unten veröffentlichen.';
+  });
+  $('fb-off').addEventListener('click', ()=>{ delete data.settings.firebase; markDirty(); showFb(); });
 
   // ---- fetch online calendars ----
   async function loadFetchInfo(){

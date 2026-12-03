@@ -481,6 +481,14 @@ body{position:relative}
 .calbtn:hover{background:var(--vanille);transform:translateY(-1px) rotate(-1deg)}
 .calico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pfirsich);font-weight:800;font-size:14px;line-height:1}
 .callink{font-size:13px;color:var(--muted)}
+.gwrap{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.going{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--edge);background:var(--surface);border-radius:999px;padding:4px 12px 4px 8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);transition:transform .15s,background-color .15s,border-color .15s}
+.going:hover{background:var(--rosa);transform:translateY(-1px) rotate(1deg)}
+.going .gico{font-size:13px;line-height:1;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s,transform .25s}
+.going.on{background:var(--salbei);border-style:solid;border-color:transparent}
+.going.on .gico{filter:none;opacity:1;transform:rotate(-12deg)}
+.gcount{font-size:13px;color:var(--muted)}
+.gcount:empty{display:none}
 .callink:hover{color:var(--ink)}
 
 /* Access code screen */
@@ -696,7 +704,7 @@ body.gated .topbar{visibility:hidden}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','Hallo!':'Hello!','Playces ist für die Eltern unserer Kita. Bitte gib den Code ein, den du bekommen hast.':'Playces is for the parents of our daycare. Please enter the code you were given.','Zugangscode':'Access code','Los geht’s':'Let’s go','Der Code stimmt leider nicht.':'Sorry, that code is not right.','In meinen Kalender':'Add to my calendar','Google Kalender':'Google Calendar','Die einzige Bibliothek hier, die auch sonntags offen hat.':'The only library here that is also open on Sundays.','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Hallo!':'Hello!','Playces ist für die Eltern unserer Kita. Bitte gib den Code ein, den du bekommen hast.':'Playces is for the parents of our daycare. Please enter the code you were given.','Zugangscode':'Access code','Los geht’s':'Let’s go','Der Code stimmt leider nicht.':'Sorry, that code is not right.','In meinen Kalender':'Add to my calendar','Ich gehe hin':'I’m going','Du gehst hin':'You’re going','1 Familie geht hin':'1 family is going',' Familien gehen hin':' families are going','Google Kalender':'Google Calendar','Die einzige Bibliothek hier, die auch sonntags offen hat.':'The only library here that is also open on Sundays.','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -882,8 +890,68 @@ body.gated .topbar{visibility:hidden}
       +(t.allDay?'':'&ctz=Europe%2FBerlin')+'&location='+encodeURIComponent(evPlace(e))+'&details='+encodeURIComponent(evText(e));
   }
   const calRow = e => el('div',{class:'calrow'},
+    goingBtn(e),
     el('button',{type:'button',class:'calbtn',onclick:()=>downloadIcs(e)}, el('span',{class:'calico','aria-hidden':'true'},'+'), T('In meinen Kalender')),
     el('a',{href:googleCal(e),target:'_blank',rel:'noopener',class:'callink'}, T('Google Kalender')));
+
+  // ---- "Ich gehe hin": anonymous counter per event in Firebase Firestore (only counts, no names, no accounts) ----
+  // Each device may add itself once per event (remembered in this browser); the database rules only allow +1 / -1.
+  let FB = null; const GOING = {}; let goingQueue = new Set(), goingTimer = null;
+  let MINE = {}; try{ MINE = JSON.parse(localStorage.getItem('playces-going')||'{}') || {}; }catch(err){}
+  const saveMine = () => { try{ localStorage.setItem('playces-going', JSON.stringify(MINE)); }catch(err){} };
+  const goingId = e => (e.place+'-'+e.date+'-'+(e.start||'x')+'-'+(e.title||'')).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80).replace(/-+$/,'');
+  const fsBase = () => 'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents';
+  const fsName = id => 'projects/'+FB.projectId+'/databases/(default)/documents/going/'+id;
+  function goingLabel(id){ const n = GOING[id]; return n ? (n===1 ? T('1 Familie geht hin') : n+T(' Familien gehen hin')) : ''; }
+  function paintGoing(id){
+    document.querySelectorAll('.going[data-gid="'+id+'"]').forEach(b => {
+      const on = !!MINE[id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.querySelector('.glab').textContent = on ? T('Du gehst hin') : T('Ich gehe hin');
+      const c = b.parentNode.querySelector('.gcount[data-gid="'+id+'"]'); if (c) c.textContent = goingLabel(id);
+    });
+  }
+  function goingBtn(e){
+    if (!FB) return null;
+    const id = goingId(e); if (id.length < 8) return null;
+    if (!(id in GOING)){ goingQueue.add(id); clearTimeout(goingTimer); goingTimer = setTimeout(loadGoing, 60); }
+    const on = !!MINE[id];
+    return el('span',{class:'gwrap'},
+      el('button',{type:'button',class:'going'+(on?' on':''),'data-gid':id,'aria-pressed':String(on),onclick:()=>toggleGoing(id)},
+        el('span',{class:'gico','aria-hidden':'true'}, '✋'), el('span',{class:'glab'}, on ? T('Du gehst hin') : T('Ich gehe hin'))),
+      el('span',{class:'gcount','data-gid':id,'aria-live':'polite'}, goingLabel(id)));
+  }
+  async function loadGoing(){
+    const ids = [...goingQueue].filter(id => !(id in GOING)); goingQueue = new Set();
+    for (let i = 0; i < ids.length; i += 100){
+      const part = ids.slice(i, i+100);
+      try{
+        const r = await fetch(fsBase()+':batchGet?key='+encodeURIComponent(FB.apiKey), {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({documents: part.map(fsName)})});
+        if (!r.ok) throw new Error(r.status);
+        for (const row of await r.json()){
+          const name = (row.found && row.found.name) || row.missing || ''; const id = name.split('/').pop();
+          GOING[id] = row.found ? Math.max(0, parseInt(((row.found.fields||{}).count||{}).integerValue||'0', 10)) : 0;
+        }
+      }catch(err){ part.forEach(id => { if (!(id in GOING)) GOING[id] = 0; }); }
+      part.forEach(paintGoing);
+    }
+  }
+  async function toggleGoing(id){
+    const add = !MINE[id], before = GOING[id] || 0;
+    if (!add && before < 1){ delete MINE[id]; saveMine(); paintGoing(id); return; }
+    // Show the change right away, undo it if the database says no
+    if (add) MINE[id] = 1; else delete MINE[id];
+    GOING[id] = Math.max(0, before + (add ? 1 : -1)); saveMine(); paintGoing(id);
+    try{
+      const r = await fetch(fsBase()+':commit?key='+encodeURIComponent(FB.apiKey), {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({writes:[{transform:{document: fsName(id), fieldTransforms:[{fieldPath:'count', increment:{integerValue: add ? '1' : '-1'}}]}}]})});
+      if (!r.ok) throw new Error(r.status);
+      const res = await r.json(); const v = (((res.writeResults||[])[0]||{}).transformResults||[])[0];
+      if (v && v.integerValue != null){ GOING[id] = Math.max(0, parseInt(v.integerValue, 10)); paintGoing(id); }
+    }catch(err){
+      if (add) delete MINE[id]; else MINE[id] = 1;
+      GOING[id] = before; saveMine(); paintGoing(id);
+    }
+  }
   function pickPlace(id){ state.place = id; state.view='list'; render(); const t=document.getElementById('all-title'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10-(innerWidth>=760?document.getElementById('topbar').offsetHeight:0),behavior:'smooth'}); }
 
   function renderHighlights(){
@@ -1219,6 +1287,8 @@ body.gated .topbar{visibility:hidden}
     const taken = new Set(mine.map(key)), slots = new Set(mine.filter(e => e.fromPlan).map(slot));
     EVENTS = [].concat((auto.events||[]).filter(e => !taken.has(key(e)) && !slots.has(slot(e))), mine).filter(e => P[e.place] && !isClosedDay(e.place, e.date) && !((e.ageMin||0) >= 72) && !/pilates|rückbildung|beckenboden/i.test(e.title||''));
     META.names = Object.values(manual.places || {}).map(p=>p.name); META.extra = Object.keys(auto.places || {}).length;
+    const fb = (manual.settings||{}).firebase;
+    if (fb && /^[a-z0-9-]{4,40}$/.test(fb.projectId||'') && /^AIza[0-9A-Za-z_-]{30,45}$/.test(fb.apiKey||'')) FB = {projectId: fb.projectId, apiKey: fb.apiKey};
     const sUrl = (manual.settings||{}).suggestUrl;
     if (sUrl && /^https:\/\/(forms\.gle|docs\.google\.com)\//.test(sUrl)){ const a = document.getElementById('suggest'); a.href = sUrl; a.hidden = false; }
     document.getElementById('loading').hidden = true;

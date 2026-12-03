@@ -130,6 +130,15 @@ ol{margin:6px 0 0;padding-left:20px}
         <div class="row"><button class="btn" type="button" id="btn-fetch">Jetzt abholen</button><span id="fetch-status" class="muted"></span></div>
         <div id="fetch-info" class="muted" style="font-size:14px"></div>
       </div>
+      <div class="card">
+        <h2>Zugangscode für die Seite</h2>
+        <p style="margin:0">Mit Code sehen nur Eltern, die ihn kennen, die Termine. Es wird nur eine Prüfsumme gespeichert, nicht der Code selbst. Wer den Code einmal eingegeben hat, bleibt auf dem Gerät angemeldet. Nach einer Code-Änderung müssen alle den neuen Code eingeben.</p>
+        <p id="code-status" style="margin:0;font-weight:700"></p>
+        <div class="row"><input id="code-new" type="text" autocomplete="off" placeholder="neuer Code, z. B. kita-sonne" style="max-width:320px">
+          <button class="btn primary" type="button" id="code-set">Code setzen</button>
+          <button class="btn small danger" type="button" id="code-off">Code entfernen</button></div>
+        <p class="muted" style="margin:0;font-size:14px">Groß-/Kleinschreibung und Leerzeichen spielen beim Eingeben keine Rolle. Danach unten auf „Veröffentlichen“ klicken.</p>
+      </div>
     </section>
 
     <section id="tab-suggest" class="group" hidden>
@@ -210,6 +219,7 @@ ol{margin:6px 0 0;padding-left:20px}
     sha = f.sha; data = JSON.parse(b64decode(f.content));
     data.places ||= {}; data.plans ||= []; data.events ||= []; data.settings ||= {}; data.handled ||= [];
     $('sg-form').value = data.settings.suggestUrl || ''; $('sg-csv').value = cfg.csvUrl || '';
+    showCode();
     dirty = 0; renderAll();
     if (cfg.csvUrl) loadSuggestions();
   }
@@ -509,6 +519,17 @@ ol{margin:6px 0 0;padding-left:20px}
     $('sg-save-status').textContent = 'Übernommen.' + (dirty ? ' Den Formular-Link unten veröffentlichen.' : '');
     loadSuggestions();
   });
+
+  // ---- access code for the public page (only a SHA-256 hash is stored) ----
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  function showCode(){ $('code-status').textContent = data.settings.accessHash ? 'Code ist aktiv.' : 'Kein Code: Die Seite ist für alle offen.'; }
+  $('code-set').addEventListener('click', async ()=>{
+    const c = $('code-new').value.trim().toLowerCase().replace(/\s+/g,'');
+    if (c.length < 4){ $('code-status').textContent = 'Bitte mindestens 4 Zeichen.'; return; }
+    data.settings.accessHash = await sha256(c); $('code-new').value = ''; markDirty(); showCode();
+    $('code-status').textContent += ' Neuer Code „'+c+'“ ist gesetzt. Jetzt unten veröffentlichen.';
+  });
+  $('code-off').addEventListener('click', ()=>{ delete data.settings.accessHash; markDirty(); showCode(); });
 
   // ---- fetch online calendars ----
   async function loadFetchInfo(){

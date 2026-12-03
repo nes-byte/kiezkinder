@@ -482,6 +482,24 @@ body{position:relative}
 .calico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pfirsich);font-weight:800;font-size:14px;line-height:1}
 .callink{font-size:13px;color:var(--muted)}
 .callink:hover{color:var(--ink)}
+
+/* Access code screen */
+.gate{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;padding:24px}
+body.gated{overflow:hidden}
+body.gated .topbar{visibility:hidden}
+.gatebox{position:relative;width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
+.gatebox h1{font-size:40px;margin:14px 0 0;padding:0}
+.gatebox p{margin:0;color:var(--muted);line-height:1.6}
+.gatelab{font-weight:700;font-size:14px;margin-top:8px}
+.gaterow{display:flex;gap:8px}
+.gaterow input{flex:1;min-width:0;border:1px solid var(--edge);border-radius:999px;padding:11px 16px;font:inherit;font-size:16px;background:var(--creme)}
+.gaterow input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.gaterow button{border:0;border-radius:999px;padding:11px 18px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+.gaterow button:hover{transform:translateY(-1px) rotate(-1deg)}
+.gatemsg{min-height:1.4em;color:#B4501E!important;font-weight:600}
+.gatedoodle{position:absolute;right:-10px;top:-6px;width:110px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .35s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -529,6 +547,17 @@ body{position:relative}
 </div>
 </header>
 
+<div class="gate" id="gate" hidden>
+  <form class="gatebox" id="gate-form" autocomplete="off">
+    <img src="logo_playces.svg" alt="Playces" width="135" height="31">
+    <h1 data-t="Hallo!">Hallo!</h1>
+    <p data-t="Playces ist für die Eltern unserer Kita. Bitte gib den Code ein, den du bekommen hast.">Playces ist für die Eltern unserer Kita. Bitte gib den Code ein, den du bekommen hast.</p>
+    <label for="gate-code" class="gatelab" data-t="Zugangscode">Zugangscode</label>
+    <div class="gaterow"><input id="gate-code" type="password" autocapitalize="none" spellcheck="false"><button type="submit" data-t="Los geht’s">Los geht’s</button></div>
+    <p class="gatemsg" id="gate-msg" role="alert"></p>
+    <img class="gatedoodle" src="img/regenbogen.svg" alt="" aria-hidden="true">
+  </form>
+</div>
 <div class="bgdoodles" id="bgdoodles" aria-hidden="true"></div>
 <div class="wrap">
   <header>
@@ -667,7 +696,7 @@ body{position:relative}
     'Ticket nötig':'ticket needed','Tickets vor Ort oder online':'tickets on site or online','Änderungen vorbehalten':'subject to change','nicht in den Ferien':'not in school holidays',
     'Bibliothek':'Library','Familienzentrum':'Family centre','Stadtteilzentrum':'Community centre','Kindercafé':'Kids’ café','Spielort':'Play space','Kindermuseum':'Children’s museum',
     'Familienbereich':'Family area','Kurs':'Course','Sportverein':'Sports club','Musikschule':'Music school','Planetarium':'Planetarium',
-    'Alter siehe Link':'Age: see link','In meinen Kalender':'Add to my calendar','Google Kalender':'Google Calendar','Die einzige Bibliothek hier, die auch sonntags offen hat.':'The only library here that is also open on Sundays.','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
+    'Alter siehe Link':'Age: see link','Hallo!':'Hello!','Playces ist für die Eltern unserer Kita. Bitte gib den Code ein, den du bekommen hast.':'Playces is for the parents of our daycare. Please enter the code you were given.','Zugangscode':'Access code','Los geht’s':'Let’s go','Der Code stimmt leider nicht.':'Sorry, that code is not right.','In meinen Kalender':'Add to my calendar','Google Kalender':'Google Calendar','Die einzige Bibliothek hier, die auch sonntags offen hat.':'The only library here that is also open on Sundays.','Bilderbuchkino':'Picture-book cinema','Lesung':'Reading','Theater':'Theatre','Kurzfilme':'Short films','Konzert':'Concert','Workshop':'Workshop','Offenes Angebot':'Drop-in','Geschichtentheater':'Storytelling theatre','Vorher auf der Website prüfen, ob gerade ein Workshop läuft – dann ist die Spielecke belegt.':'Check the website first whether a workshop is on – then the play corner is in use.','Workshop-Zeiten prüfen':'Check workshop times','Datenschutz':'Privacy (in German)','Tippe auf einen Punkt, um nur die Termine dort zu sehen. Die Positionen sind ungefähr.':'Tap a dot to see only the events there. Positions are approximate.','Ansicht':'View','Café & Spielort':'Café & play space','Kurse & Museen':'Courses & museums','Weitere Orte':'Other places','kleine Gebühr für Kinder':'small fee for children','Instagram':'Instagram','heute':'today','bis ':'until ','ganztags':'all day',
     '0–6 Jahre':'0–6 years','Babys bis Kita':'babies to preschool','2 € pro Kind und Stunde, nur bar':'€2 per child per hour, cash only','35 €/Familie':'€35 per family',
     '5 € Erw., 1 € Kind':'€5 adult, €1 child','6 € Erw., 2 € Kind':'€6 adult, €2 child','Erwachsene 12 €, Kinder 0–3 frei':'adults €12, children 0–3 free',
     '9 € ab 2 Jahren (erm. 4,50 €), unter 2 frei, Familie bis 5 Pers. 34 €':'€9 from age 2 (reduced €4.50), under 2 free, family up to 5 people €34',
@@ -1153,7 +1182,31 @@ body{position:relative}
   document.getElementById('tab-map').addEventListener('click',()=>toView('map'));
   document.getElementById('clearplace').addEventListener('click',()=>{state.place=null;render();});
 
-  Promise.all([loadJSON('manual.json'), loadJSON('events.json').catch(()=>({events:[]}))]).then(([manual, auto])=>{
+  // ---- Access code: a simple curtain for the Kita parents (the data files themselves stay public on GitHub) ----
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const normCode = c => c.trim().toLowerCase().replace(/\s+/g,'');
+  function askCode(hash){
+    return new Promise(resolve => {
+      let ok = false; try{ ok = localStorage.getItem('playces-access') === hash; }catch(e){}
+      if (ok) return resolve();
+      const gate = document.getElementById('gate'); gate.hidden = false; document.body.classList.add('gated');
+      const inp = document.getElementById('gate-code'), msg = document.getElementById('gate-msg');
+      setTimeout(()=>inp.focus(), 50);
+      document.getElementById('gate-form').addEventListener('submit', async ev => {
+        ev.preventDefault();
+        if (await sha256(normCode(inp.value)) === hash){
+          try{ localStorage.setItem('playces-access', hash); }catch(e){}
+          gate.hidden = true; document.body.classList.remove('gated'); resolve();
+        } else {
+          msg.textContent = T('Der Code stimmt leider nicht.'); gate.querySelector('.gatebox').classList.remove('shake'); void gate.offsetWidth; gate.querySelector('.gatebox').classList.add('shake'); inp.select();
+        }
+      });
+    });
+  }
+
+  Promise.all([loadJSON('manual.json'), loadJSON('events.json').catch(()=>({events:[]}))]).then(async ([manual, auto])=>{
+    const accessHash = (manual.settings||{}).accessHash;
+    if (accessHash) await askCode(accessHash);
     // Venues found by the import (e.g. via berlinmitkind.de) come from events.json; hand-entered places win on conflicts
     P = Object.assign({}, auto.places || {}, manual.places || {});
     META = { updated: auto.updated, until: auto.until };

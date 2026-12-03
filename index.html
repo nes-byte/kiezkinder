@@ -545,7 +545,6 @@ body.gated .topbar{visibility:hidden}
         <button class="chip bchip" type="button" data-cat="kreativ" data-label="Basteln" data-t="Basteln">Basteln</button>
         <button class="chip bchip" type="button" data-cat="besonders" data-label="Feste &amp; Besonderes" data-t="Feste &amp; Besonderes">Feste &amp; Besonderes</button>
       </div></details>
-    <button class="chip fchip" type="button" id="free" aria-pressed="false" data-t="Ohne Anmeldung">Ohne Anmeldung</button>
     <button class="chip langbtn" type="button" id="lang" aria-label="Sprache wechseln / switch language">EN</button>
   </div>
   <div class="viewsw" role="tablist" aria-label="Ansicht" data-ta="Ansicht">
@@ -763,7 +762,7 @@ body.gated .topbar{visibility:hidden}
   const needsSignup = e => /nötig|anmeldung:|anmeldung ab|buchen|erbeten|nur mit/i.test(e.signup||'');
   function freeMatch(e){ return !state.free || !needsSignup(e); }
   const openCatOk = () => state.cat==='all' || state.cat==='treff';
-  try{ const s = JSON.parse(localStorage.getItem('kiezkinder')||'{}'); if (s.age && s.age in AGE) state.age = s.age; if (s.cat && (s.cat==='all' || s.cat in CATS)) state.cat = s.cat; state.free = !!s.free; if (s.kiez && ['all','pb','mitte','fhain','weissensee'].includes(s.kiez)) state.kiez = s.kiez; }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem('kiezkinder')||'{}'); if (s.age && s.age in AGE) state.age = s.age; if (s.cat && (s.cat==='all' || s.cat in CATS)) state.cat = s.cat; state.free = false; if (s.kiez && ['all','pb','mitte','fhain','weissensee'].includes(s.kiez)) state.kiez = s.kiez; }catch(e){}
   function remember(){ try{ localStorage.setItem('kiezkinder', JSON.stringify({age:state.age, cat:state.cat, kiez:state.kiez, free:state.free})); }catch(e){} }
 
   function berlinToday(){
@@ -1149,7 +1148,6 @@ body.gated .topbar{visibility:hidden}
     document.querySelectorAll('.chip[data-age]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.age===state.age));
     document.querySelectorAll('.chip[data-cat]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.cat===state.cat));
     document.querySelectorAll('.chip[data-kiez]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.kiez===state.kiez));
-    document.getElementById('free').setAttribute('aria-pressed', state.free);
     // Pills in the nav bar show the current choice and take its colour
     for (const [pill, key] of [['f-age','age'],['f-kiez','kiez'],['f-cat','cat']]){
       const chip = document.querySelector('#'+pill+' .chip[data-'+key+'="'+state[key]+'"]');
@@ -1244,7 +1242,6 @@ body.gated .topbar{visibility:hidden}
   addEventListener('resize', ()=>{ doodleH = 0; placeDoodles(); });
   const syncTop = () => document.documentElement.style.setProperty('--topbar-h', innerWidth>=760 ? document.getElementById('topbar').offsetHeight+'px' : '0px');
   addEventListener('resize', syncTop); syncTop();
-  document.getElementById('free').addEventListener('click',()=>{ state.free=!state.free; remember(); render(); });
   const toView = v => { if (state.view===v) return; state.view=v; render(); window.scrollTo({top:0,behavior:'smooth'}); };
   document.getElementById('tab-list').addEventListener('click',()=>toView('list'));
   document.getElementById('tab-map').addEventListener('click',()=>toView('map'));

@@ -80,7 +80,7 @@ ol{margin:6px 0 0;padding-left:20px}
     <h2>Mit GitHub verbinden</h2>
     <div class="grid">
       <label>GitHub-Nutzername <input id="owner" autocomplete="off"></label>
-      <label>Repository <input id="repo" autocomplete="off" placeholder="kiezkinder"></label>
+      <label>Repository <input id="repo" autocomplete="off" placeholder="playces"></label>
     </div>
     <label>Zugangsschlüssel (Token) <small>Wird nur in diesem Browser gespeichert.</small><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
     <details>
@@ -190,7 +190,8 @@ ol{margin:6px 0 0;padding-left:20px}
 
   let cfg = {}, data = null, sha = null, dirty = 0, editing = null;
   try{ cfg = JSON.parse(localStorage.getItem('kiezkinder-admin')||'{}'); }catch(e){}
-  if (!cfg.owner && location.hostname.endsWith('.github.io')){
+  // On GitHub Pages the address tells us owner and repo, so a renamed repo is picked up automatically
+  if (location.hostname.endsWith('.github.io')){
     cfg.owner = location.hostname.split('.')[0];
     const seg = location.pathname.split('/').filter(Boolean)[0];
     if (seg && !seg.endsWith('.html')) cfg.repo = seg;
